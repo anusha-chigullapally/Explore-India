@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goa Tourism — Sun, Sand & Sea</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-ocean:#023047;
+    --sea-blue:#0466a3;
+    --turquoise:#2a9d8f;
+    --gold:#f4a940;
+    --sand:#fdf3e0;
+    --ink:#0d1b2a;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#023047,#0466a3,#1a8fa8,#2ec4b6);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(2,20,30,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(2,20,30,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(2,20,30,0.5), rgba(2,20,30,0.5)),url("goa - Copy.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.2);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--turquoise);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(244,169,64,0.6);
+    background:#238a7e;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#e8f7f5,#bfe9e2 40%,#7fd4c4);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-ocean);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#0d3b4f;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(2,20,30,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#012a3a,#0a5470);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(2,20,30,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">GOA</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Goa Tourism</p>
+<h1>Sun, Sand & Sea</h1>
+<p class="tagline">Golden beaches, whitewashed churches, and a coastline that never stops celebrating.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Goa</h2>
+<p class="subtitle">India's smallest state, with the biggest reputation for sun and celebration</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Goa sits on India's western Konkan coast, bordered by the Arabian Sea and the Western Ghats, between Maharashtra and Karnataka.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>November to February is the best time to visit Goa, with cool sea breezes, clear skies, and the peak festive season.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for its beaches, Portuguese-era churches, vibrant nightlife, flea markets, water sports, and laid-back café culture.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Goa_in_India.png?_=20050508134134" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">Goa on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight coastal moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('baga')">
+<span class="tag">Beach</span>
+<img src="https://i.pinimg.com/736x/57/68/39/576839857f53b600cf681d31297fab75.jpg">
+<div class="name">Baga Beach</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('calangute')">
+<span class="tag">Beach</span>
+<img src="https://i.pinimg.com/1200x/de/d6/14/ded61463f55a33be9dcd790e40e1cf06.jpg">
+<div class="name">Calangute</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('anjuna')">
+<span class="tag">Flea Market</span>
+<img src="https://i.pinimg.com/736x/78/87/b8/7887b83fb6c5aca5ad083662e480030a.jpg">
+<div class="name">Anjuna</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('oldgoa')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/1200x/3f/31/cd/3f31cdc88051617427e44251644db3d6.jpg">
+<div class="name">Old Goa</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('palolem')">
+<span class="tag">Beach</span>
+<img src="https://i.pinimg.com/736x/b4/e3/c3/b4e3c36ab78973e760437ca6f445103c.jpg">
+<div class="name">Palolem</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('dudhsagar')">
+<span class="tag">Waterfall</span>
+<img src="https://i.pinimg.com/736x/ae/0a/ce/ae0ace733f60c59ff4fe0e42aafa21d6.jpg">
+<div class="name">Dudhsagar Falls</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('fortaguada')">
+<span class="tag">Fort</span>
+<img src="https://i.pinimg.com/1200x/cb/5c/35/cb5c3534772189efaec0fec23331a057.jpg">
+<div class="name">Fort Aguada</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('panjim')">
+<span class="tag">Old Quarter</span>
+<img src="https://i.pinimg.com/736x/4b/fd/57/4bfd571af85e313ceb1671cddb032fd2.jpg">
+<div class="name">Fontainhas, Panjim</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Coastal Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/63/10/d1/6310d1141cc533e9c649202282eb439e.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Baga Beach</h5>
+<p>Shacks, sunsets, and water sports.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/a4/b8/c8/a4b8c83f8a2cd8713ab6826051534afd.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Basilica of Bom Jesus</h5>
+<p>Baroque grandeur in Old Goa.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/b4/e3/c3/b4e3c36ab78973e760437ca6f445103c.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Palolem</h5>
+<p>A calm crescent of golden sand.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/56/0b/8a/560b8a9186a0f6a280811eb87871e11e.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Fontainhas</h5>
+<p>Latin Quarter charm in Panjim.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🌊 Goa Tourism &middot; Explore Sun, Sand & Sea &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+baga:{
+title:"Baga Beach",
+location:"Baga Beach is in North Goa, adjoining Calangute, and is one of Goa's liveliest stretches of coastline.",
+bestTime:"November to February is the best time to visit Baga, when the sea is calm and the beach shacks and nightlife are in full swing.",
+highlights:"Beach shacks, water sports, Tito's Lane nightlife, Saturday Night Market, dolphin-spotting boat trips, and sunset parties.",
+about:"Baga is Goa's party capital, lined with beach shacks, bars, and clubs that stay lively well into the night. By day it's just as popular for parasailing, jet-skiing, and lazy sunbathing.",
+images:[
+"https://i.pinimg.com/736x/c1/1e/5a/c11e5abc9b2c938861d0334bf5e97782.jpg",
+"https://i.pinimg.com/736x/c5/f5/8f/c5f58f04c3fab996034374a5e9e8347a.jpg"
+],
+mapQuery:"Baga Beach, Goa, India",
+things:"Try parasailing or jet-skiing on the open water, browse the Saturday Night Market for handicrafts, and dance the night away at one of the beachfront clubs.",
+reach:"Dabolim Airport is around 40 km away and Thivim railway station about 18 km, with taxis and rented scooters the easiest way to get around.",
+food:"Try Goan fish curry rice and prawn balchão, a spicy tangy pickle-style curry, at any of the beachside shacks.",
+extraImages:[
+"https://i.pinimg.com/736x/c5/f5/8f/c5f58f04c3fab996034374a5e9e8347a.jpg",
+"https://i.pinimg.com/736x/61/44/cd/6144cdee76476bb1323c0963c7905efd.jpg",
+"https://i.pinimg.com/736x/56/0b/8a/560b8a9186a0f6a280811eb87871e11e.jpg"
+]
+},
+
+calangute:{
+title:"Calangute",
+location:"Calangute Beach lies in North Goa, often called the Queen of Beaches for being one of the largest and most visited in the state.",
+bestTime:"October to March is the best time for Calangute, with warm days and clear water perfect for swimming and beach walks.",
+highlights:"Wide sandy beach, water sports, beachfront restaurants, souvenir shopping, and easy access to nearby Baga and Candolim.",
+about:"Calangute is Goa's most popular beach, offering a wide stretch of sand, a lively promenade, and every kind of water sport imaginable. It's a great base for exploring North Goa's beach belt.",
+images:[
+"https://i.pinimg.com/1200x/ad/bb/c3/adbbc3ee8f9f25446d333a4dcf4213e4.jpg",
+"https://i.pinimg.com/736x/42/9f/6d/429f6d7df9489ad3883d73fd0c155a23.jpg",
+"https://i.pinimg.com/1200x/d5/24/fd/d524fde23d7a8dafda9bfaec5bd6b5ce.jpg"
+],
+mapQuery:"Calangute Beach, Goa, India",
+things:"Try banana boat rides and parasailing, shop for beachwear and souvenirs along the main strip, and watch the sunset with a drink at a beach café.",
+reach:"Dabolim Airport is around 15 km away, with Thivim railway station roughly 20 km, and frequent buses connecting Calangute to Panjim.",
+food:"Sample Goan sausage (chouriço) with pao bread and cold feni, the local cashew or coconut spirit, at nearby taverns.",
+extraImages:[
+"https://i.pinimg.com/736x/f3/d0/4d/f3d04d50d6fe3ae860de8e2178de0347.jpg",
+"https://i.pinimg.com/1200x/d5/24/fd/d524fde23d7a8dafda9bfaec5bd6b5ce.jpg",
+"https://i.pinimg.com/736x/42/9f/6d/429f6d7df9489ad3883d73fd0c155a23.jpg"
+]
+},
+
+anjuna:{
+title:"Anjuna",
+location:"Anjuna is a beach village in North Goa, historically the birthplace of Goa's trance and hippie culture in the 1960s.",
+bestTime:"November to February is ideal for visiting Anjuna, coinciding with peak flea market season and cooler evenings.",
+highlights:"Anjuna Flea Market, red rocky cliffs, sunset parties, yoga retreats, and boho-chic cafes.",
+about:"Anjuna retains a free-spirited, alternative vibe that dates back to Goa's hippie era, now home to its famous Wednesday flea market and a scattering of yoga studios and trance parties.",
+images:[
+"https://i.pinimg.com/1200x/25/5d/48/255d48a8f1c900fa7f34baa98349b282.jpg",
+"https://i.pinimg.com/736x/78/87/b8/7887b83fb6c5aca5ad083662e480030a.jpg"
+],
+mapQuery:"Anjuna Beach, Goa, India",
+things:"Browse the Wednesday flea market for handicrafts and vintage finds, join a sunrise yoga session, and explore the rocky cliffside viewpoints.",
+reach:"Dabolim Airport is around 45 km away, with Thivim being the nearest railway station at roughly 12 km.",
+food:"Try wood-fired pizzas and fresh seafood at the clifftop cafes that Anjuna is known for.",
+extraImages:[
+"https://i.pinimg.com/736x/58/8b/80/588b80f0d06ab93ba356abb3d03d6ae2.jpg",
+"https://i.pinimg.com/736x/87/78/ee/8778eed4f2b99e06671071da65bf512d.jpg",
+"https://i.pinimg.com/1200x/cc/34/79/cc347926c84fe93caa15d4a858b4e1df.jpg"
+]
+},
+
+oldgoa:{
+title:"Old Goa",
+location:"Old Goa lies about 10 km from Panjim, on the banks of the Mandovi River, and was once the capital of Portuguese India.",
+bestTime:"October to March is best for visiting Old Goa, with pleasant weather for walking between the historic churches.",
+highlights:"Basilica of Bom Jesus, Se Cathedral, Church of St. Francis of Assisi, UNESCO World Heritage churches, and colonial-era architecture.",
+about:"Old Goa was once one of the grandest cities in Asia under Portuguese rule, and its cluster of baroque churches remains a UNESCO World Heritage Site. The Basilica of Bom Jesus holds the remains of St. Francis Xavier.",
+images:[
+"https://i.pinimg.com/736x/4d/f7/df/4df7dfdf623cec67bafb22e4d201bc40.jpg",
+"https://i.pinimg.com/736x/a5/66/c8/a566c80af7c01b7d4bb556616f3d2f23.jpg"
+],
+mapQuery:"Old Goa, Goa, India",
+things:"Visit the Basilica of Bom Jesus to see the tomb of St. Francis Xavier, admire the twin towers of Se Cathedral, and walk through the quiet Church of St. Francis of Assisi.",
+reach:"Old Goa is about 10 km from Panjim and 30 km from Dabolim Airport, easily reached by taxi or local bus.",
+food:"Nearby Panjim offers Goan-Portuguese fusion dishes like sorpotel and bebinca, a layered coconut dessert.",
+extraImages:[
+"https://i.pinimg.com/736x/a5/66/c8/a566c80af7c01b7d4bb556616f3d2f23.jpg",
+"https://i.pinimg.com/736x/4d/f7/df/4df7dfdf623cec67bafb22e4d201bc40.jpg",
+"https://i.pinimg.com/736x/90/ab/21/90ab21c808aee850ce34bb7c8e2d9305.jpg"
+]
+},
+
+palolem:{
+title:"Palolem",
+location:"Palolem Beach is in South Goa, near Canacona, known for its crescent-shaped, calm cove edged by palm trees.",
+bestTime:"November to February is the best time to visit Palolem, offering calm seas ideal for kayaking and swimming.",
+highlights:"Crescent-shaped beach, silent disco parties, dolphin-spotting boat trips, kayaking, and quiet beach huts.",
+about:"Palolem is South Goa's most postcard-perfect beach, a peaceful curve of golden sand backed by coconut palms. It has a slower, more relaxed pace than the beaches of North Goa.",
+images:[
+"https://i.pinimg.com/736x/62/44/71/6244719a45cbfb9fc080f4e131042de9.jpg",
+"https://i.pinimg.com/736x/5c/b2/9f/5cb29f6d3439b2e2c78b7ce6b5b8dff3.jpg"
+],
+mapQuery:"Palolem Beach, Goa, India",
+things:"Take a kayak out into the calm cove waters, join an early morning dolphin-spotting boat trip, and catch the popular silent disco held on the beach some evenings.",
+reach:"Dabolim Airport is around 40 km away, with Canacona railway station just 3 km from the beach.",
+food:"Fresh grilled kingfish and coconut-based Goan curries are the highlight at Palolem's laid-back beach shacks.",
+extraImages:[
+"https://i.pinimg.com/736x/62/44/71/6244719a45cbfb9fc080f4e131042de9.jpg",
+"https://i.pinimg.com/736x/5c/b2/9f/5cb29f6d3439b2e2c78b7ce6b5b8dff3.jpg",
+"https://i.pinimg.com/1200x/38/2a/1c/382a1c85717dfde092eb9dc7bb062f15.jpg"
+]
+},
+
+dudhsagar:{
+title:"Dudhsagar Falls",
+location:"Dudhsagar Falls straddles the Goa-Karnataka border inside the Bhagwan Mahavir Wildlife Sanctuary, roughly 60 km from Panjim.",
+bestTime:"June to September, right after the monsoon, is when Dudhsagar Falls is at its most spectacular and full-flowing.",
+highlights:"A four-tiered waterfall cascading over 300 meters, jeep safaris through the sanctuary, and swimming at the base pools.",
+about:"Dudhsagar, meaning Sea of Milk, is one of India's tallest waterfalls, its white cascades tumbling dramatically through dense forest. It's reached via a bumpy jeep safari through the wildlife sanctuary.",
+images:[
+"https://i.pinimg.com/736x/99/5d/54/995d5494445c2b137def9a6da9869888.jpg",
+"https://i.pinimg.com/1200x/86/36/d9/8636d9cdfe3928dbdf931319beb9e56e.jpg"
+],
+mapQuery:"Dudhsagar Falls, Goa, India",
+things:"Take a jeep safari through the wildlife sanctuary to reach the base, swim in the natural pools below the falls, and keep an eye out for local wildlife along the trail.",
+reach:"Nearest railway station is Castle Rock or Kulem, followed by a jeep ride; Dabolim Airport is around 80 km away.",
+food:"Simple South Indian and Goan snacks are available at small stalls near the jeep starting point in Kulem.",
+extraImages:[
+"https://i.pinimg.com/736x/99/5d/54/995d5494445c2b137def9a6da9869888.jpg",
+"https://i.pinimg.com/1200x/86/36/d9/8636d9cdfe3928dbdf931319beb9e56e.jpg",
+"https://i.pinimg.com/736x/b5/ff/1b/b5ff1b1e2d32f4d5b0f46a4843c26e7f.jpg"
+]
+},
+
+fortaguada:{
+title:"Fort Aguada",
+location:"Fort Aguada stands on a headland in Candolim, North Goa, overlooking the confluence of the Mandovi River and the Arabian Sea.",
+bestTime:"October to March is ideal for visiting Fort Aguada, with clear skies for panoramic sea views from the ramparts.",
+highlights:"17th-century Portuguese fort, lighthouse, sea-facing ramparts, panoramic sunset views, and a nearby former prison complex.",
+about:"Fort Aguada was built by the Portuguese in 1612 to defend against Dutch and Maratha raids, and its lighthouse still stands as one of the oldest in Asia. The fort offers sweeping views over the Arabian Sea.",
+images:[
+"https://i.pinimg.com/1200x/cb/5c/35/cb5c3534772189efaec0fec23331a057.jpg",
+"https://i.pinimg.com/1200x/78/0c/9a/780c9a911a86edea11d03bc20b31bef0.jpg"
+],
+mapQuery:"Fort Aguada, Goa, India",
+things:"Walk the sea-facing ramparts for panoramic views, climb up to the historic lighthouse, and catch the sunset over the Arabian Sea from the fort walls.",
+reach:"Fort Aguada is about 18 km from Dabolim Airport and easily reached by taxi or scooter from Candolim and Calangute.",
+food:"Beachside shacks near Sinquerim serve fresh seafood platters and chilled beer with sea views.",
+extraImages:[
+"https://i.pinimg.com/1200x/cb/5c/35/cb5c3534772189efaec0fec23331a057.jpg",
+"https://i.pinimg.com/736x/c1/f6/da/c1f6da6c15a6b2b08ccf14452e81d909.jpg",
+"https://i.pinimg.com/1200x/78/0c/9a/780c9a911a86edea11d03bc20b31bef0.jpg"
+]
+},
+
+panjim:{
+title:"Fontainhas, Panjim",
+location:"Fontainhas is the old Latin Quarter of Panjim, Goa's capital, sitting along the Ourem Creek near the Mandovi River.",
+bestTime:"October to March is best for wandering Fontainhas, with cool mornings ideal for walking its narrow lanes.",
+highlights:"Colourful Portuguese-era houses, narrow cobbled lanes, Chapel of St. Sebastian, art galleries, and heritage cafes.",
+about:"Fontainhas is Panjim's beautifully preserved old quarter, its narrow lanes lined with red and yellow colonial-era houses, balconies, and tiled roofs. It feels more like a Mediterranean town than anywhere else in India.",
+images:[
+"https://i.pinimg.com/1200x/08/88/9d/08889de9480204227998d80ae7c65124.jpg",
+"https://i.pinimg.com/736x/4d/6c/50/4d6c501767abc682db125ee215f41735.jpg"
+],
+mapQuery:"Fontainhas, Panjim, Goa, India",
+things:"Wander the colourful lanes with a camera in hand, visit the Chapel of St. Sebastian, and stop by local art galleries and heritage cafes tucked into old townhouses.",
+reach:"Panjim is around 30 km from Dabolim Airport, with Karmali being the nearest railway station at about 12 km.",
+food:"Try Goan-Portuguese classics like xacuti and bebinca at one of the heritage restaurants set inside restored old houses.",
+extraImages:[
+"https://i.pinimg.com/736x/4d/6c/50/4d6c501767abc682db125ee215f41735.jpg",
+"https://i.pinimg.com/1200x/08/88/9d/08889de9480204227998d80ae7c65124.jpg",
+"https://i.pinimg.com/736x/f4/f5/89/f4f589bc8ba26a84f4f283cb00d76289.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

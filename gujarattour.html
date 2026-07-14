@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gujarat Tourism — Vibrant Gujarat</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --indigo:#1a2b4c;
+    --royal:#2c4a7c;
+    --dusk:#4a6fa5;
+    --saffron:#e8b84b;
+    --sand:#f6f1e4;
+    --ink:#0f2027;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#1a2b4c,#2c4a7c,#4a6fa5,#e8b84b);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(10,17,32,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(10,17,32,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--saffron) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--saffron);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(10,15,28,0.55), rgba(10,15,28,0.55)),url("gujarat.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--saffron);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--dusk);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(74,111,165,0.7);
+    background:#3a5a8a;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--saffron);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#eef1f7,#c9d6ec 40%,#8fa8d6);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--indigo);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#2f3d5c;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(10,17,32,0.75);
+    color:var(--saffron);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#101c33,#2c4a7c);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--saffron);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--saffron);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--saffron);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--saffron);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--saffron);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(10,17,32,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">Gujarat</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Gujarat Tourism</p>
+<h1>Vibrant Gujarat</h1>
+<p class="tagline">A white salt desert, lion-filled forests, sacred shrines, and the birthplace of the Mahatma.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Gujarat</h2>
+<p class="subtitle">India's westernmost state, framed by the Arabian Sea and the Rann of Kutch</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Gujarat sits on India's western coast, bordered by the Arabian Sea, Rajasthan, Madhya Pradesh, Maharashtra, and Pakistan's Sindh province to the northwest.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>November to February is ideal across the state, and coincides with the Rann Utsav festival on the white salt desert of Kutch.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for the otherworldly White Rann, the last wild home of the Asiatic lion, ancient pilgrimage temples, and the sites central to Gandhi's life and the independence movement.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/736x/02/18/f5/0218f577fc40164dfcd988dd179c2898.jpg" class="img-fluid rounded" style="max-height:300px; background:white; padding:10px;">
+<p class="mt-2 fw-bold">Gujarat on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('rann')">
+<span class="tag">White Desert</span>
+<img src="https://i.pinimg.com/736x/f0/8f/27/f08f27186ea7f20c7687765a634b8080.jpg">
+<div class="name">Rann of Kutch</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('statueofunity')">
+<span class="tag">Landmark</span>
+<img src="https://i.pinimg.com/736x/30/0c/c4/300cc4e9516f7d04e61fb87300a189f8.jpg">
+<div class="name">Statue of Unity</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('gir')">
+<span class="tag">Wildlife</span>
+<img src="https://i.pinimg.com/1200x/f0/d2/16/f0d216984d3894b22dbc4333b49c6a41.jpg">
+<div class="name">Gir National Park</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('somnath')">
+<span class="tag">Pilgrimage</span>
+<img src="https://i.pinimg.com/736x/66/5f/ba/665fba9605d22247c84b59bbfe8e8cc0.jpg">
+<div class="name">Somnath</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('dwarka')">
+<span class="tag">Pilgrimage</span>
+<img src="https://i.pinimg.com/736x/74/0c/bd/740cbdf6c21a0ff2e4a03dfb98a51811.jpg">
+<div class="name">Dwarka</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('sabarmati')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/1200x/68/13/3e/68133e1ce5e607bccfdad4795994458c.jpg">
+<div class="name">Sabarmati Ashram</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('adalaj')">
+<span class="tag">Heritage</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adalaj stepwell01.JPG">
+<div class="name">Adalaj Stepwell</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('ahmedabad')">
+<span class="tag">Heritage City</span>
+<img src="https://i.pinimg.com/736x/cc/6b/8f/cc6b8ff1f968e848657f009fa2b30fc0.jpg">
+<div class="name">Ahmedabad</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Desert &amp; Heritage Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/f0/8f/27/f08f27186ea7f20c7687765a634b8080.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>The White Rann</h5>
+<p>A moonlit salt desert stretching to the horizon.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/1d/94/2a/1d942a05e8d5ad489989466f789f38dc.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Statue of Unity</h5>
+<p>The world's tallest statue, honouring Sardar Patel.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adalaj stepwell01.JPG" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Adalaj Stepwell</h5>
+<p>Five storeys of carved stone sunk into the earth.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/80/02/52/800252afeff3ef163e3b7d929ba5d6ee.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Dwarkadhish Temple</h5>
+<p>A coastal shrine dedicated to Lord Krishna.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🦁 Gujarat Tourism &middot; Explore Vibrant Gujarat &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function fp(name){
+return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+rann:{
+title:"Rann of Kutch",
+location:"The Rann of Kutch is a vast seasonal salt marsh in the Kutch district of western Gujarat, stretching toward the border with Pakistan's Sindh province.",
+bestTime:"November to February is the only real window to visit, when the marsh dries into a blinding white crust and the annual Rann Utsav festival is in full swing.",
+highlights:"The White Rann's salt-crusted horizon under a full moon, the Rann Utsav tent city, traditional Kutchi embroidery and crafts, and nearby Kala Dungar for sunset views.",
+about:"Once a shallow arm of the Arabian Sea, the Great Rann now dries each winter into one of the most surreal landscapes in India — a flat, cracked white expanse that seems to merge with the sky at the horizon.",
+images:[
+"https://i.pinimg.com/736x/f0/8f/27/f08f27186ea7f20c7687765a634b8080.jpg",
+"https://i.pinimg.com/736x/7b/e3/db/7be3db4965cc384a7e324974161ae7ba.jpg",
+fp("The great rann of kutch flooded with tourists.jpg")
+],
+mapQuery:"Great Rann of Kutch, Gujarat, India",
+things:"Watch the sunset turn the salt flat gold and pink, wander the Rann Utsav craft stalls for Kutchi embroidery and mirror-work, and drive up to Kala Dungar for a wider desert view.",
+reach:"Bhuj Airport is the nearest airport (about 80 km); regular buses and taxis run from Bhuj to the Rann Utsav tent city at Dhordo.",
+food:"Try Kutchi dabeli and bajra rotla with white butter, hearty regional staples suited to the desert climate.",
+extraImages:[
+fp("White Rann of Kutch.jpg"),
+fp("White salt desert at Rann of Kutch.jpg"),
+"https://i.pinimg.com/736x/36/03/f8/3603f8660028dd57733b1274d3288913.jpg"
+]
+},
+
+statueofunity:{
+title:"Statue of Unity",
+location:"The Statue of Unity stands on an island in the Narmada River near Kevadia, in Narmada district, about 100 km from Vadodara.",
+bestTime:"October to March offers cooler, clearer weather for viewing platforms and the surrounding Sardar Sarovar Dam sightseeing circuit.",
+highlights:"The 182-metre statue of Sardar Vallabhbhai Patel — the world's tallest — a high-altitude viewing gallery, the Sardar Sarovar Dam, and the Valley of Flowers park nearby.",
+about:"Completed in 2018, the Statue of Unity honours Sardar Patel, the independence-era leader credited with unifying India's princely states, and rises dramatically over the Narmada valley as the tallest statue on Earth.",
+images:[
+fp("Statue of Unity.jpg"),
+fp("THE STATUE OF UNITY.jpg"),
+fp("Statue of Unity in 2018.jpg")
+],
+mapQuery:"Statue of Unity, Kevadia, Gujarat, India",
+things:"Ride the elevator to the viewing gallery around the statue's chest for valley views, tour the nearby Sardar Sarovar Dam, and stroll through the Valley of Flowers garden.",
+reach:"Vadodara Airport is the nearest airport (about 100 km), with regular buses and a dedicated railway station serving Kevadia.",
+food:"Local food courts near the memorial serve Gujarati thalis, with dhokla and khaman as popular light bites.",
+extraImages:[
+fp("Statue of Unity.jpg"),
+fp("Statue of Unity from 3km distance.jpg"),
+fp("Full Length shot of The Statue of Unity.jpg")
+]
+},
+
+gir:{
+title:"Gir National Park",
+location:"Gir National Park and Wildlife Sanctuary lies in the Saurashtra region of southern Gujarat, near the town of Sasan Gir.",
+bestTime:"December to March is best for wildlife sightings, while the park closes entirely during the monsoon from mid-June to mid-October.",
+highlights:"The only wild population of Asiatic lions left on Earth, jeep safaris through dry deciduous forest, leopards and marsh crocodiles, and the Devalia Safari Park for guaranteed sightings.",
+about:"Gir is the last refuge of the Asiatic lion, a smaller, maned cousin of the African lion that once ranged across the Middle East and South Asia and now survives only in this pocket of Gujarat's forest.",
+images:[
+fp("Asiatic Lions in Gir National Park.jpg"),
+fp("GIR NATIONAL PARK-THE HOME OF ASIATIC LION.jpg"),
+fp("Majestic Asiatic Lions in Devalia Safari Park, Gir National Forest Park.jpg")
+],
+mapQuery:"Gir National Park, Gujarat, India",
+things:"Book an early-morning jeep safari for the best chance of spotting lions, visit the Devalia Safari Park for a more accessible sighting, and look out for the park's leopards, sambar deer, and marsh crocodiles.",
+reach:"Diu Airport is the nearest airport (about 90 km), and Sasan Gir has a small railway station connected via Junagadh.",
+food:"Try Gujarati farsan snacks and thalis in Sasan Gir's small eateries before or after a safari.",
+extraImages:[
+fp("Asiatic Lions in Gir National Park.jpg"),
+fp("Asiatic Lion cub eating crow at Gir National Park, Gujrat, India.jpg"),
+fp("Majestic Asiatic Lions in Devalia Safari Park, Gir National Forest Park.jpg")
+]
+},
+
+somnath:{
+title:"Somnath",
+location:"Somnath is a coastal town in the Saurashtra region, on the shore of the Arabian Sea in Gir Somnath district.",
+bestTime:"October to March brings cooler, drier weather that suits the seafront temple complex and evening light-and-sound show.",
+highlights:"The Somnath Temple, one of the twelve Jyotirlinga shrines of Shiva, the seafront promenade, Triveni Sangam ghat, and the temple's evening sound-and-light presentation.",
+about:"Repeatedly destroyed and rebuilt over the centuries, the current Somnath Temple was reconstructed in the 1950s and stands directly on the Arabian Sea coast, revered as one of the most sacred Shiva shrines in India.",
+images:[
+"https://i.pinimg.com/1200x/ec/6a/d1/ec6ad1af25bc228afb6ed3cd7e06bf77.jpg",
+"https://i.pinimg.com/1200x/92/cf/57/92cf57221109069b73d9b1dcb4b908f1.jpg",
+"https://i.pinimg.com/736x/12/9b/c8/129bc828b96ec1766742b6e3f1dff279.jpg"
+],
+mapQuery:"Somnath Temple, Gujarat, India",
+things:"Attend the evening aarti at the temple, walk along the seafront promenade, and take in the sound-and-light show that tells the temple's history after dark.",
+reach:"Diu Airport is the nearest airport (about 65 km), and Somnath has its own railway station well connected to Ahmedabad.",
+food:"Simple vegetarian thalis are widely available near the temple, along with fresh coastal snacks along the promenade.",
+extraImages:[
+"https://i.pinimg.com/1200x/ec/6a/d1/ec6ad1af25bc228afb6ed3cd7e06bf77.jpg",
+"https://i.pinimg.com/1200x/92/cf/57/92cf57221109069b73d9b1dcb4b908f1.jpg",
+"https://i.pinimg.com/736x/12/9b/c8/129bc828b96ec1766742b6e3f1dff279.jpg"
+]
+},
+
+dwarka:{
+title:"Dwarka",
+location:"Dwarka sits on the western tip of the Kathiawar peninsula, on the Arabian Sea coast of Gujarat.",
+bestTime:"October to March offers pleasant weather for the temple complex and the ferry crossing to nearby Bet Dwarka.",
+highlights:"The five-storey Dwarkadhish Temple, one of India's Char Dham sites, Bet Dwarka island, the Gomti Ghat, and the Sudama Setu footbridge.",
+about:"According to Hindu tradition, Dwarka was Lord Krishna's kingdom, and the town's Dwarkadhish Temple — with its towering carved shikhara — remains one of the four Char Dham pilgrimage destinations that circle the subcontinent.",
+images:[
+"https://i.pinimg.com/736x/5f/54/83/5f54837f86ea6daf47f4b7b3cce55996.jpg",
+"https://i.pinimg.com/736x/41/b6/e2/41b6e219d8c334b22f851118744b5aae.jpg",
+"https://i.pinimg.com/736x/00/7b/af/007baf2e00981157a6db4584e73dfa0c.jpg"
+],
+mapQuery:"Dwarkadhish Temple, Dwarka, Gujarat, India",
+things:"Join the morning aarti at the Dwarkadhish Temple, cross the Sudama Setu footbridge for temple views, and take a short boat ride out to Bet Dwarka island.",
+reach:"Jamnagar Airport is the nearest airport (about 145 km), and Dwarka has its own well-connected railway station.",
+food:"Try a simple Gujarati thali near the temple, along with fresh coconut water sold along the ghats.",
+extraImages:[
+"https://i.pinimg.com/736x/5f/54/83/5f54837f86ea6daf47f4b7b3cce55996.jpg",
+"https://i.pinimg.com/736x/41/b6/e2/41b6e219d8c334b22f851118744b5aae.jpg",
+"https://i.pinimg.com/736x/00/7b/af/007baf2e00981157a6db4584e73dfa0c.jpg"
+]
+},
+
+sabarmati:{
+title:"Sabarmati Ashram",
+location:"Sabarmati Ashram sits on the banks of the Sabarmati River in Ahmedabad, about 6 km from the city centre.",
+bestTime:"November to February offers cooler, more comfortable weather for walking the ashram grounds and museum galleries.",
+highlights:"Gandhi's cottage Hridaya Kunj, the ashram's photo and manuscript archives, the riverside grounds where the Dandi March began, and a museum tracing Gandhi's life.",
+about:"Mahatma Gandhi lived at this riverside ashram for over a decade, and it was from here in 1930 that he set out on the Dandi March against the British salt tax — a turning point in India's independence movement.",
+images:[
+"https://i.pinimg.com/1200x/0c/c7/02/0cc702c619efa1e524fca3776bb65ef9.jpg",
+"https://i.pinimg.com/1200x/ac/c3/5f/acc35fb8e2b5e73a6def03256f6f2603.jpg",
+"https://i.pinimg.com/736x/2c/84/43/2c8443ec39cec2a4990a116d8b2f3244.jpg"
+],
+mapQuery:"Sabarmati Ashram, Ahmedabad, Gujarat, India",
+things:"Walk through Gandhi's simple cottage Hridaya Kunj, browse the photo and manuscript archives, and take in the riverside grounds where the Dandi March began.",
+reach:"Ahmedabad's Sardar Vallabhbhai Patel International Airport is about 15 km away, with the ashram a short taxi ride from the city centre.",
+food:"The ashram itself keeps things simple; head into Ahmedabad for classic Gujarati thalis and street snacks like khaman and dhokla.",
+extraImages:[
+"https://i.pinimg.com/1200x/0c/c7/02/0cc702c619efa1e524fca3776bb65ef9.jpg",
+"https://i.pinimg.com/1200x/ac/c3/5f/acc35fb8e2b5e73a6def03256f6f2603.jpg",
+"https://i.pinimg.com/736x/2c/84/43/2c8443ec39cec2a4990a116d8b2f3244.jpg"
+]
+},
+
+adalaj:{
+title:"Adalaj Stepwell",
+location:"The Adalaj Stepwell, or Rudabai Vav, lies about 20 km north of Ahmedabad in the town of Adalaj.",
+bestTime:"October to March suits a comfortable visit, though the stepwell's underground levels stay cool even in summer.",
+highlights:"Five storeys of intricately carved stone descending underground, octagonal light wells, and detailed floral and geometric relief work blending Hindu and Islamic styles.",
+about:"Built in 1499, this stepwell was designed both as a water source and a cool underground retreat from Gujarat's summer heat, its carved pillars and platforms combining Hindu and Islamic architectural motifs in a way distinctive to the region.",
+images:[
+"https://i.pinimg.com/736x/ca/b9/1b/cab91bc553b69d2c7a9a4287a157fb37.jpg",
+"https://i.pinimg.com/1200x/71/bd/85/71bd859afad02aa5f52a97873052c33a.jpg",
+"https://i.pinimg.com/736x/c2/aa/76/c2aa76fa52c8d1128d41bfa7515dad69.jpg"
+],
+mapQuery:"Adalaj Stepwell, Gujarat, India",
+things:"Descend through each of the five carved storeys, look for the octagonal light wells that illuminate the lower levels, and examine the detailed floral and geometric stonework up close.",
+reach:"Ahmedabad's Sardar Vallabhbhai Patel International Airport is about 20 km away, with taxis running regularly from the city.",
+food:"Nearby Gandhinagar and Ahmedabad offer classic Gujarati thalis, best enjoyed after a cool walk through the stepwell.",
+extraImages:[
+"https://i.pinimg.com/736x/ca/b9/1b/cab91bc553b69d2c7a9a4287a157fb37.jpg",
+"https://i.pinimg.com/1200x/71/bd/85/71bd859afad02aa5f52a97873052c33a.jpg",
+"https://i.pinimg.com/736x/c2/aa/76/c2aa76fa52c8d1128d41bfa7515dad69.jpg"
+]
+},
+
+ahmedabad:{
+title:"Ahmedabad",
+location:"Ahmedabad is Gujarat's largest city, built along the Sabarmati River in the central-eastern part of the state.",
+bestTime:"November to February brings the most comfortable weather for exploring the old walled city on foot.",
+highlights:"The Sidi Saiyyed Mosque and its famous carved stone jali, the old city's pols (traditional neighbourhoods), Kankaria Lake, and a UNESCO World Heritage-listed historic core.",
+about:"Ahmedabad's 15th-century walled old city was the first in India to be designated a UNESCO World Heritage City, prized for its dense mix of Hindu, Jain, and Islamic architecture, including the delicately carved stone lattice windows of the Sidi Saiyyed Mosque.",
+images:[
+"https://i.pinimg.com/736x/e2/9c/7e/e29c7e531b0ee785dd21828357cc4eb1.jpg",
+"https://i.pinimg.com/736x/49/ff/66/49ff66323edea3ca34e7acc38010c69b.jpg",
+"https://i.pinimg.com/1200x/e4/39/c7/e439c7b9f32c7af812cf275554fbf729.jpg"
+],
+mapQuery:"Sidi Saiyyed Mosque, Ahmedabad, Gujarat, India",
+things:"Study the famous carved jali window at Sidi Saiyyed Mosque, wander the old city's traditional pol neighbourhoods, and take an evening walk around Kankaria Lake.",
+reach:"Sardar Vallabhbhai Patel International Airport and Ahmedabad Junction railway station connect the city to the rest of India.",
+food:"Try a full Gujarati thali with its sweet-savoury balance, along with street favourites like khaman, dhokla, and fafda-jalebi.",
+extraImages:[
+"https://i.pinimg.com/736x/e2/9c/7e/e29c7e531b0ee785dd21828357cc4eb1.jpg",
+"https://i.pinimg.com/736x/49/ff/66/49ff66323edea3ca34e7acc38010c69b.jpg",
+"https://i.pinimg.com/1200x/e4/39/c7/e439c7b9f32c7af812cf275554fbf729.jpg"
+]
+},
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

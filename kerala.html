@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerala Tourism — God's Own Country</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-teal:#0b3d3f;
+    --forest:#134e4a;
+    --leaf:#2e8b57;
+    --gold:#e8b84b;
+    --sand:#f6f1e4;
+    --ink:#0f2027;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#0b3d3f,#134e4a,#2c7744,#4ece6c);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(6,26,27,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(6,26,27,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(6,20,20,0.55), rgba(6,20,20,0.55)),url("https://i.pinimg.com/736x/dd/fc/28/ddfc28b46c79a501a74f2779e5504fc0.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--leaf);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(78,206,108,0.6);
+    background:#279260;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#eaf7ee,#c8ecd2 40%,#8ee091);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--forest);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#2f4f3f;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(6,26,27,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#123b3a,#1f5c4f);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(6,26,27,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">KERALA</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Kerala Tourism</p>
+<h1>God's Own Country</h1>
+<p class="tagline">Backwaters that mirror the sky, hills wrapped in tea, and ancient temples by the sea.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Kerala</h2>
+<p class="subtitle">A narrow strip of green between the Western Ghats and the Arabian Sea</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Kerala is located on the south-western coast of India, bordered by the Arabian Sea and the Western Ghats.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>September to March is the best time to explore Kerala, when the monsoon has passed and the weather stays cool.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for backwaters, hill stations, wildlife, beaches, ancient temples and centuries-old Ayurveda traditions.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/1200x/f6/64/2c/f6642c79915fea343f5b5257bd8977fe.jpg" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">Kerala on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('munnar')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/736x/2b/a4/0c/2ba40cc3d96c825e432c716922a5cce3.jpg">
+<div class="name">Munnar</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('alleppey')">
+<span class="tag">Backwaters</span>
+<img src="https://i.pinimg.com/736x/01/7c/55/017c55e01a062fd2ba8a8a7703902fdb.jpg">
+<div class="name">Alleppey</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kovalam')">
+<span class="tag">Beach</span>
+<img src="https://i.pinimg.com/1200x/fd/cb/26/fdcb260f55bdf67ac5957b6a714f0416.jpg">
+<div class="name">Kovalam</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('wayanad')">
+<span class="tag">Wildlife</span>
+<img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80">
+<div class="name">Wayanad</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('thekkady')">
+<span class="tag">Wildlife</span>
+<img src="https://i.pinimg.com/1200x/a7/7d/65/a77d651ab5f71cc1a182df7124722927.jpg">
+<div class="name">Thekkady</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kumarakom')">
+<span class="tag">Backwaters</span>
+<img src="https://i.pinimg.com/736x/d3/a4/e7/d3a4e7e0e5eea9890280ba1409aa135b.jpg">
+<div class="name">Kumarakom</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('varkala')">
+<span class="tag">Cliff Beach</span>
+<img src="https://i.pinimg.com/736x/fc/b8/fa/fcb8fad2d8e40f28ff0641a12f5da1d6.jpg">
+<div class="name">Varkala</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kochi')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/1200x/ba/d3/6f/bad36f4c5bee89814f20153c737ff315.jpg">
+<div class="name">Fort Kochi</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Nature Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/dd/fc/28/ddfc28b46c79a501a74f2779e5504fc0.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Backwaters</h5>
+<p>Peaceful houseboat experience.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/a8/39/4f/a8394fa9408e2472f0672f2bb515d9db.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Padmanabhaswamy Temple</h5>
+<p>Stunning Dravidian architecture</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/a7/7d/65/a77d651ab5f71cc1a182df7124722927.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Thekkady</h5>
+<p>Wildlife and Periyar lake beauty.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/f9/ea/62/f9ea62143b613bf4d88847dd4fe3ba86.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>varkala</h5>
+<p>amazing beach view and cafes</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🌴 Kerala Tourism &middot; Explore God's Own Country &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+munnar:{
+title:"Munnar",
+location:"Munnar is located in Idukki district of Kerala, around 160 km from Kochi. It is a beautiful hill station situated at about 1600 meters above sea level, surrounded by tea plantations and misty mountains.",
+bestTime:"The best time to visit Munnar is from September to March when the climate remains cool and pleasant. Winter months are ideal for sightseeing, trekking, and enjoying tea gardens.",
+highlights:"Tea plantations, Eravikulam National Park, Mattupetty Dam, Echo Point, Kundala Lake, Top Station viewpoint, waterfalls, and cool climate.",
+about:"Munnar is one of Kerala's most famous hill stations known for its endless tea gardens, fresh mountain air, rolling hills, and peaceful natural beauty. It attracts tourists for honeymoon trips, trekking, photography, and wildlife experiences.",
+images:[
+"https://i.pinimg.com/1200x/42/96/ba/4296ba1423885a4ba7024cb2c2103f82.jpg",
+"https://i.pinimg.com/736x/31/b7/fa/31b7faffa8067e23603b79428c57b9b3.jpg",
+"https://i.pinimg.com/736x/5d/72/65/5d7265ce666625f748d86b3e5a516a21.jpg"
+],
+mapQuery:"Munnar, Kerala, India",
+things:"Walk through the tea gardens at Kolukkumalai, spot the rare Nilgiri Tahr at Eravikulam National Park, take a boat ride at Mattupetty Dam, and catch sunrise from Top Station.",
+reach:"Nearest airport is Kochi (160 km), nearest railway station is Aluva. Regular buses and taxis connect Munnar to Kochi and Madurai.",
+food:"Try Kerala tea straight from the estates, along with local favourites like appam with stew and spicy Malabar parathas.",
+extraImages:[
+"https://i.pinimg.com/1200x/42/96/ba/4296ba1423885a4ba7024cb2c2103f82.jpg",
+"https://i.pinimg.com/736x/31/b7/fa/31b7faffa8067e23603b79428c57b9b3.jpg",
+"https://i.pinimg.com/736x/5d/72/65/5d7265ce666625f748d86b3e5a516a21.jpg"
+]
+},
+
+alleppey:{
+title:"Alleppey",
+location:"Alleppey, also called Alappuzha, is located in southern Kerala along the Arabian Sea coast. It is famous for its network of canals, lagoons, and backwaters.",
+bestTime:"The best time to visit Alleppey is from October to February when the weather is pleasant and suitable for houseboat stays and sightseeing.",
+highlights:"Houseboats, backwaters, Alappuzha beach, paddy fields, village boating, snake boat races, and traditional Kerala food.",
+about:"Alleppey is known as the Venice of the East because of its beautiful water channels and houseboat tourism. It offers a peaceful experience of Kerala village life and scenic waterways.",
+images:[
+"https://i.pinimg.com/1200x/56/16/cb/5616cb9ac86f73a01dc97d7c034ac471.jpg",
+"https://i.pinimg.com/736x/13/40/3c/13403c4b16562dbc7d09d6486461b2f0.jpg",
+],
+mapQuery:"Alappuzha, Kerala, India",
+things:"Cruise the backwaters on a traditional houseboat, cycle through paddy-field villages, watch a snake boat race if you visit during Onam, and relax on Alappuzha Beach.",
+reach:"Nearest airport and railway station are in Kochi (around 55 km). Well connected by road and boat services from Kottayam and Kollam.",
+food:"Don't miss the karimeen (pearl spot fish) pollichathu and fresh toddy-shop meals served on a houseboat.",
+extraImages:[
+"https://i.pinimg.com/736x/dd/fc/28/ddfc28b46c79a501a74f2779e5504fc0.jpg",
+"https://i.pinimg.com/736x/f7/b6/6f/f7b66fc6644de7f13cbf66bdb4c69547.jpg",
+"https://i.pinimg.com/736x/13/40/3c/13403c4b16562dbc7d09d6486461b2f0.jpg"
+]
+},
+
+kovalam:{
+title:"Kovalam",
+location:"Kovalam is located near Thiruvananthapuram in Kerala, about 16 km from the city. It lies along the Arabian Sea coast.",
+bestTime:"The best time to visit Kovalam is from September to March when the weather is ideal for beach activities and sea views.",
+highlights:"Lighthouse Beach, Hawah Beach, sunset views, water sports, sea food, Ayurvedic resorts, and relaxing beach atmosphere.",
+about:"Kovalam is one of Kerala's most popular beach destinations known for golden sands, calm waves, lighthouse views, and international tourism. It is ideal for relaxation and beach holidays.",
+images:[
+"https://i.pinimg.com/1200x/fd/cb/26/fdcb260f55bdf67ac5957b6a714f0416.jpg",
+"https://i.pinimg.com/736x/24/59/3e/24593ea5f4cb7bc52e956de7275a4a4e.jpg",
+"https://i.pinimg.com/736x/b2/d7/fa/b2d7fa5794b602dc9cfa830e60b1cd66.jpg"
+],
+mapQuery:"Kovalam Beach, Kerala, India",
+things:"Relax on Lighthouse Beach, climb the red-and-white Vizhinjam Lighthouse for sea views, try surfing lessons, or book an Ayurvedic massage at a beachside resort.",
+reach:"Trivandrum International Airport and Thiruvananthapuram Central railway station are both around 16 km away, with taxis and autos readily available.",
+food:"Fresh grilled seafood is the highlight here — try prawns, kingfish, and squid at the beachside shacks.",
+extraImages:[
+"https://i.pinimg.com/1200x/fd/cb/26/fdcb260f55bdf67ac5957b6a714f0416.jpg",
+"https://i.pinimg.com/736x/24/59/3e/24593ea5f4cb7bc52e956de7275a4a4e.jpg",
+"https://i.pinimg.com/736x/b2/d7/fa/b2d7fa5794b602dc9cfa830e60b1cd66.jpg"
+]
+},
+
+wayanad:{
+title:"Wayanad",
+location:"Wayanad is a hill district in northern Kerala, part of the Western Ghats, bordering Karnataka and Tamil Nadu, around 250 km from Kochi.",
+bestTime:"October to May is the best time to visit Wayanad, with October to February being coolest and best for wildlife sightings.",
+highlights:"Wayanad Wildlife Sanctuary, Edakkal Caves, Chembra Peak, Banasura Sagar Dam, Soochipara Falls, spice plantations, and tribal heritage.",
+about:"Wayanad is a green, misty district known for dense forests, spice and coffee plantations, ancient caves with prehistoric carvings, and rich tribal culture. It's a favourite for trekking and nature lovers.",
+images:[
+"https://i.pinimg.com/736x/36/60/c0/3660c0204bb49c4df225380f49a84e04.jpg",
+"https://i.pinimg.com/736x/72/78/47/727847feabc19b7347194798092bc71a.jpg"
+],
+mapQuery:"Wayanad, Kerala, India",
+things:"Trek up Chembra Peak to see the heart-shaped lake, explore the prehistoric rock carvings at Edakkal Caves, and take a coracle ride at Banasura Sagar Dam.",
+reach:"Nearest airport is Calicut (around 95 km) and nearest railway station is Kozhikode. Wayanad is well connected by road via the Western Ghats.",
+food:"Try the tribal-style bamboo chicken and locally grown Wayanad coffee and spices.",
+extraImages:[
+"https://i.pinimg.com/1200x/37/41/b9/3741b9496cfe79ca7b2d626b6acff612.jpg",
+"https://i.pinimg.com/736x/72/78/47/727847feabc19b7347194798092bc71a.jpg",
+"https://i.pinimg.com/736x/92/3d/a0/923da03aa032716ad945891704079a23.jpg"
+]
+},
+
+thekkady:{
+title:"Thekkady",
+location:"Thekkady is located in the Idukki district of Kerala, home to the Periyar Wildlife Sanctuary, around 190 km from Kochi.",
+bestTime:"September to March is ideal for visiting Thekkady, with cool weather perfect for boat safaris and jungle walks.",
+highlights:"Periyar Lake boat safari, Periyar Wildlife Sanctuary, spice plantations, bamboo rafting, elephant encounters, and jungle trekking.",
+about:"Thekkady is Kerala's premier wildlife destination, built around the picturesque Periyar Lake and its surrounding forest. Visitors come for boat safaris, spotting elephants and other wildlife, and touring aromatic spice gardens.",
+images:[
+"https://i.pinimg.com/1200x/a7/7d/65/a77d651ab5f71cc1a182df7124722927.jpg",
+"https://i.pinimg.com/1200x/c9/f7/5f/c9f75f3c67d45057d284dab5a260e053.jpg"
+],
+mapQuery:"Thekkady, Kerala, India",
+things:"Take an early morning boat safari on Periyar Lake to spot elephants, walk a guided spice plantation tour, and try bamboo rafting through the reserve forest.",
+reach:"Nearest airport is Madurai (around 100 km) and nearest railway station is Kottayam. Regular buses run from Kumily town.",
+food:"Sample authentic Kerala spice-plantation cuisine along with locally grown cardamom, pepper, and cinnamon.",
+extraImages:[
+"https://i.pinimg.com/1200x/a7/7d/65/a77d651ab5f71cc1a182df7124722927.jpg",
+"https://i.pinimg.com/736x/23/43/cd/2343cd9fd86822117e5e5d86720c02b4.jpg",
+"https://i.pinimg.com/736x/59/8b/ad/598bad0ffb523daaeac01b44e566b51b.jpg"
+]
+},
+
+kumarakom:{
+title:"Kumarakom",
+location:"Kumarakom is a cluster of small islands on Vembanad Lake in Kottayam district, about 16 km from Kottayam town.",
+bestTime:"November to February is the best time to visit Kumarakom, coinciding with the bird migration season.",
+highlights:"Kumarakom Bird Sanctuary, Vembanad Lake, houseboat cruises, Ayurvedic resorts, backwater fishing villages, and sunset views.",
+about:"Kumarakom is a quiet backwater retreat known for its bird sanctuary, tranquil lake views, and luxury houseboat stays. It offers a slower, more intimate alternative to Alleppey's busier backwaters.",
+images:[
+"https://i.pinimg.com/736x/d3/a4/e7/d3a4e7e0e5eea9890280ba1409aa135b.jpg",
+"https://i.pinimg.com/736x/98/ba/24/98ba240cfda3d9fd6e621c2a03d25716.jpg",
+"https://i.pinimg.com/736x/c1/3d/05/c13d0556e267bc555ff40c9679254714.jpg"
+],
+mapQuery:"Kumarakom, Kerala, India",
+things:"Spot migratory birds at Kumarakom Bird Sanctuary, cruise Vembanad Lake at sunset, and unwind with an Ayurvedic spa treatment at a lakeside resort.",
+reach:"Nearest airport and railway station are both in Kochi and Kottayam respectively, each about 15-45 km away, with taxis readily available.",
+food:"Try duck roast and karimeen curry, both Kumarakom specialities cooked with backwater-fresh ingredients.",
+extraImages:[
+"https://i.pinimg.com/736x/c1/3d/05/c13d0556e267bc555ff40c9679254714.jpg",
+"https://i.pinimg.com/1200x/b1/f3/fe/b1f3fe53d78e70e91f52e9189dac0264.jpg",
+"https://i.pinimg.com/1200x/76/ed/d2/76edd2ec1273e664f86c911a2074c540.jpg"
+]
+},
+
+varkala:{
+title:"Varkala",
+location:"Varkala is located in Thiruvananthapuram district of Kerala, roughly 40 km north of the capital city, along the Arabian Sea.",
+bestTime:"September to March offers the best weather in Varkala, with calm seas and clear skies for cliff walks.",
+highlights:"Varkala Cliff, Papanasam Beach, Janardanaswamy Temple, natural mineral springs, cliffside cafes, and paragliding.",
+about:"Varkala is famous for its dramatic red laterite cliffs standing directly above the beach, lined with cafes and shops. It blends spirituality, with its ancient temple and healing springs, with a relaxed backpacker atmosphere.",
+images:[
+"https://i.pinimg.com/1200x/f9/ea/62/f9ea62143b613bf4d88847dd4fe3ba86.jpg",
+"https://i.pinimg.com/736x/10/d2/bb/10d2bb0d5192e9a5d80aa66631209150.jpg"
+],
+mapQuery:"Varkala Cliff, Kerala, India",
+things:"Walk the cliff-top promenade at sunset, bathe in the natural mineral springs at Papanasam Beach, and try paragliding off the cliff edge.",
+reach:"Nearest airport is Trivandrum (around 50 km) and Varkala has its own railway station on the Trivandrum-Kochi line.",
+food:"Cliffside cafes serve fresh seafood alongside global favourites — try a grilled fish thali with a sea view.",
+extraImages:[
+"https://i.pinimg.com/736x/fc/b8/fa/fcb8fad2d8e40f28ff0641a12f5da1d6.jpg",
+"https://i.pinimg.com/1200x/ff/ef/0c/ffef0c0ffa38842d68f4215c991535df.jpg",
+"https://i.pinimg.com/736x/cc/eb/39/cceb39a69e37aaf99a489b5ec38e1872.jpg"
+]
+},
+
+kochi:{
+title:"Fort Kochi",
+location:"Fort Kochi is a coastal neighbourhood of Kochi city, on the south-western coast of Kerala, historically a major spice trading port.",
+bestTime:"October to March is the best time to explore Fort Kochi on foot, with pleasant temperatures for walking tours.",
+highlights:"Chinese fishing nets, Mattancherry Palace, Jew Town and synagogue, St. Francis Church, colonial architecture, art galleries, and street food.",
+about:"Fort Kochi is a historic port town shaped by Portuguese, Dutch, and British influence, visible in its churches, warehouses, and iconic Chinese fishing nets. It's the cultural and artistic heart of Kochi, home to the Kochi-Muziris Biennale.",
+images:[
+"https://i.pinimg.com/1200x/2a/81/1a/2a811ae6eb6fa4164ab83f3f0b16c54d.jpg",
+"https://i.pinimg.com/736x/97/0c/57/970c57ee74de79e724be372cc9d7e076.jpg",
+"https://i.pinimg.com/1200x/26/75/9d/26759d8c8f0857bfb00e8b8f6b71da72.jpg"
+],
+mapQuery:"Fort Kochi, Kerala, India",
+things:"Watch the Chinese fishing nets in action at sunset, explore Mattancherry Palace and Jew Town, and catch a Kathakali dance performance in the evening.",
+reach:"Kochi International Airport is around 35 km away, with Ernakulam Junction railway station well connected to the rest of Kerala.",
+food:"Try Malabar biryani and fresh seafood at the old warehouse cafes lining the harbour front.",
+extraImages:[
+"https://i.pinimg.com/736x/48/5f/25/485f257c2eaa729387021026a8259529.jpg",
+"https://i.pinimg.com/736x/97/0c/57/970c57ee74de79e724be372cc9d7e076.jpg",
+"https://i.pinimg.com/1200x/ba/d3/6f/bad36f4c5bee89814f20153c737ff315.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

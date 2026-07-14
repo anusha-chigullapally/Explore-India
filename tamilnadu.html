@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu Tourism — Land of Temples</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-maroon:#4a0e0e;
+    --terracotta:#7a2b1d;
+    --bronze:#a85c2a;
+    --gold:#e8b84b;
+    --cream:#f6f1e4;
+    --ink:#0f2027;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#4a0e0e,#7a2b1d,#a85c2a,#d99a3f);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(30,7,7,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(30,7,7,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(25,6,6,0.55), rgba(25,6,6,0.55)),url("tamil.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--bronze);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(168,92,42,0.7);
+    background:#8a4a20;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--cream);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#f7ece0,#eccfab 40%,#dba85e);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-maroon);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#5c3a24;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(30,7,7,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#3d0c0c,#7a2b1d);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(30,7,7,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">Tamil Nadu</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Tamil Nadu Tourism</p>
+<h1>Land of Temples</h1>
+<p class="tagline">Towering gopurams, misty tea hills, sunlit shores and two thousand years of living culture.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Tamil Nadu</h2>
+<p class="subtitle">A southern coastal state framed by the Eastern and Western Ghats</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Tamil Nadu occupies the south-eastern tip of India, bordered by the Bay of Bengal, the Indian Ocean, and the Western Ghats along its inland edge.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>November to February is most comfortable across the state, though the hill stations of Ooty and Kodaikanal stay pleasant nearly year-round.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for towering Dravidian temple gopurams, colonial-era hill stations, ancient shore temples, classical arts, and a distinct, deeply rooted culinary tradition.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/736x/e8/ba/49/e8ba4948c3d57df830c18d2e93d64a40.jpg" class="img-fluid rounded" style="max-height:300px; background:white; padding:10px;">
+<p class="mt-2 fw-bold">Tamil Nadu on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('chennai')">
+<span class="tag">Coastal City</span>
+<img src="https://i.pinimg.com/736x/9e/4b/ab/9e4bab00707c9ee17c5d57d3f47b72da.jpg">
+<div class="name">Chennai</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('madurai')">
+<span class="tag">Temple City</span>
+<img src="https://i.pinimg.com/736x/af/12/c3/af12c3eff769bd747b6581f843c04d8c.jpg">
+<div class="name">Madurai</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('ooty')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/1200x/47/db/98/47db98f4bc56bb016822f432ea88b34d.jpg">
+<div class="name">Ooty</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kodaikanal')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/736x/14/68/43/146843d24dda8946e548be1d429202b4.jpg">
+<div class="name">Kodaikanal</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('rameswaram')">
+<span class="tag">Pilgrimage</span>
+<img src="https://i.pinimg.com/736x/0b/12/62/0b1262bcc9a85d2f1f7097d1e6634a85.jpg">
+<div class="name">Rameswaram</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('mahabalipuram')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/736x/f8/2d/42/f82d42937e93b063c9e5244c5222eea4.jpg">
+<div class="name">Mahabalipuram</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kanyakumari')">
+<span class="tag">Landmark</span>
+<img src="https://i.pinimg.com/736x/56/d3/37/56d3373ff17c16e66e7f840b979e5c78.jpg">
+<div class="name">Kanyakumari</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('thanjavur')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/1200x/85/19/d6/8519d6f426a5767ea1d0e6fdc8646d37.jpg">
+<div class="name">Thanjavur</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Temple &amp; Coast Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/54/06/92/54069215aa9cff72fad89e6e2c65c6c6.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Meenakshi Temple</h5>
+<p>Painted gopurams rising over Madurai's old city.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/83/96/b1/8396b13c78e17bcbc7c0cfa9c8f81c6d.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Shore Temple</h5>
+<p>An 8th-century granite temple facing the Bay of Bengal.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/d0/52/3e/d0523e8fd18d0f2f7e36b2da4ef0146d.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Nilgiri Hills</h5>
+<p>Rolling tea-covered slopes above Ooty.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/35/85/dc/3585dc5b5d898ece7d68e87c400c25f3.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Big Temple, Thanjavur</h5>
+<p>A thousand-year-old Chola masterpiece.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🛕 Tamil Nadu Tourism &middot; Explore the Land of Temples &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function fp(name){
+return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+chennai:{
+title:"Chennai",
+location:"Chennai is the capital of Tamil Nadu, a major port city on the Coromandel Coast facing the Bay of Bengal.",
+bestTime:"November to February brings the most comfortable, least humid weather for sightseeing along the coast and city.",
+highlights:"Marina Beach, Kapaleeshwarar Temple, Fort St. George, San Thome Basilica, classical Bharatanatyam performances, and a deep-rooted Carnatic music scene.",
+about:"Chennai blends colonial-era landmarks with living Tamil tradition, anchored by Marina Beach — one of the longest urban beaches in the world — and a old-city core of temples, churches, and bazaars.",
+images:[
+"https://i.pinimg.com/736x/51/aa/68/51aa68d94ca9bb69113adbca595ffb18.jpg",
+fp("Sunrise at Chennai Marina beach.jpg"),
+"https://i.pinimg.com/1200x/0b/36/47/0b36477356774b91d2f4aec77f91d487.jpg"
+],
+mapQuery:"Chennai, Tamil Nadu, India",
+things:"Walk the promenade at Marina Beach around sunrise, visit the colourful gopuram of Kapaleeshwarar Temple in Mylapore, and explore the old ramparts of Fort St. George.",
+reach:"Chennai International Airport and Chennai Central railway station connect the city to the rest of India and abroad.",
+food:"Start the day with a Chennai-style filter coffee and a crisp dosa, and try Chettinad chicken for a fiery regional specialty later on.",
+extraImages:[
+"https://i.pinimg.com/736x/51/aa/68/51aa68d94ca9bb69113adbca595ffb18.jpg",
+fp("Sunset at Marina beach, chennai.JPG"),
+"https://i.pinimg.com/1200x/0b/36/47/0b36477356774b91d2f4aec77f91d487.jpg"
+]
+},
+
+madurai:{
+title:"Madurai",
+location:"Madurai is one of Tamil Nadu's oldest cities, built along the Vaigai River in the southern interior of the state.",
+bestTime:"October to March offers cooler temperatures suited to exploring the temple complex and old-city streets on foot.",
+highlights:"The Meenakshi Amman Temple with its painted gopurams, the Thousand Pillar Hall, Tirumalai Nayakkar Palace, and the bustling Puthu Mandapam market.",
+about:"Madurai has been a centre of Tamil culture and trade for over two thousand years, built concentrically around the Meenakshi Amman Temple, whose towering, sculpture-covered gopurams dominate the city skyline.",
+images:[
+fp("MADURAI MEENAKSHI AMMAN TEMPLE TOWER.JPG"),
+"https://i.pinimg.com/1200x/60/bf/61/60bf612dd96270e17078f58e5e510873.jpg",
+"https://i.pinimg.com/1200x/4e/e9/6c/4ee96cf6e8ff6716828bafbcc55baf67.jpg"
+],
+mapQuery:"Meenakshi Amman Temple, Madurai, Tamil Nadu, India",
+things:"Watch the evening procession inside the Meenakshi Temple, browse for silk and bangles at Puthu Mandapam, and climb Tirumalai Nayakkar Palace for panoramic city views.",
+reach:"Madurai Airport connects to major Indian cities, and Madurai Junction is a well-linked railway hub.",
+food:"Try Madurai's famous jigarthanda, a chilled dessert drink, alongside a classic banana-leaf meal of rice, sambar, and rasam.",
+extraImages:[
+fp("MADURAI MEENAKSHI AMMAN TEMPLE TOWER.JPG"),
+"https://i.pinimg.com/1200x/60/bf/61/60bf612dd96270e17078f58e5e510873.jpg",
+"https://i.pinimg.com/1200x/4e/e9/6c/4ee96cf6e8ff6716828bafbcc55baf67.jpg"
+]
+},
+
+ooty:{
+title:"Ooty",
+location:"Ooty, or Udhagamandalam, is a hill station in the Nilgiri Hills of western Tamil Nadu, at an elevation of around 2,240 metres.",
+bestTime:"April to June offers the mildest weather, while October to February brings a cooler, misty charm ideal for tea-garden walks.",
+highlights:"Doddabetta Peak, the Nilgiri tea estates, Ooty Lake, the UNESCO-listed Nilgiri Mountain Railway, and the Government Botanical Garden.",
+about:"Ooty was developed as a British hill station in the 19th century and remains the 'Queen of Hill Stations', ringed by tea plantations, eucalyptus groves, and viewpoints looking out over the Nilgiri range.",
+images:[
+"https://i.pinimg.com/1200x/70/0b/05/700b052252642a12adad7ef33e550c15.jpg",
+"https://i.pinimg.com/736x/d7/49/13/d749133d69c898de9211fcec7e5e790f.jpg",
+"https://i.pinimg.com/736x/cb/b7/c2/cbb7c21c7132377ec8e82409dab28dfe.jpg"
+
+],
+mapQuery:"Ooty, Tamil Nadu, India",
+things:"Ride the toy train of the Nilgiri Mountain Railway, walk through a working tea estate, and catch the sunrise from Doddabetta Peak.",
+reach:"Coimbatore Airport is the nearest airport (about 88 km); the narrow-gauge train from Mettupalayam is a scenic way to arrive.",
+food:"Try Nilgiri-grown tea fresh from the estates, along with homemade chocolates and warm bakery snacks sold along the main streets.",
+extraImages:[
+"https://i.pinimg.com/1200x/70/0b/05/700b052252642a12adad7ef33e550c15.jpg",
+"https://i.pinimg.com/736x/d7/49/13/d749133d69c898de9211fcec7e5e790f.jpg",
+"https://i.pinimg.com/736x/cb/b7/c2/cbb7c21c7132377ec8e82409dab28dfe.jpg"
+]
+},
+
+kodaikanal:{
+title:"Kodaikanal",
+location:"Kodaikanal sits in the Palani Hills of the Western Ghats, in Dindigul district, roughly 120 km from Madurai.",
+bestTime:"April to June suits pleasant daytime walks, while September to October gives clear post-monsoon valley views.",
+highlights:"Kodaikanal Lake, Coaker's Walk, Bryant Park, Pillar Rocks, and Berijam Lake tucked deeper in the forest.",
+about:"Known as the 'Princess of Hill Stations', Kodaikanal grew up around a star-shaped man-made lake, its wooded slopes and viewpoints long favoured as a quiet retreat from the plains.",
+images:[
+fp("Kodaikanal Lake (Princess of Hill stations), Tamil Nadu, India.jpg"),
+"https://i.pinimg.com/736x/df/d5/aa/dfd5aacebf1fd51a463dd429e2acd8fb.jpg",
+"https://i.pinimg.com/736x/a1/86/72/a186728ca9ff97003ed39399cfe725b3.jpg"
+],
+mapQuery:"Kodaikanal, Tamil Nadu, India",
+things:"Cycle or boat around Kodaikanal Lake, walk the cliffside Coaker's Walk for valley views, and drive out to the quieter Berijam Lake if time allows.",
+reach:"Madurai Airport is the nearest airport (about 120 km); regular buses and taxis run from Madurai, Palani, and Kodai Road railway station.",
+food:"Try Kodaikanal's homemade chocolates and fresh plums and pears grown in the surrounding orchards.",
+extraImages:[
+fp("Kodaikanal Lake (Princess of Hill stations), Tamil Nadu, India.jpg"),
+"https://i.pinimg.com/736x/df/d5/aa/dfd5aacebf1fd51a463dd429e2acd8fb.jpg",
+"https://i.pinimg.com/736x/a1/86/72/a186728ca9ff97003ed39399cfe725b3.jpg"
+]
+},
+
+rameswaram:{
+title:"Rameswaram",
+location:"Rameswaram is an island town off Tamil Nadu's south-eastern coast, connected to the mainland by the Pamban Bridge, close to Sri Lanka.",
+bestTime:"October to April offers cooler, more comfortable weather for temple visits and the long coastal walks around the island.",
+highlights:"The Ramanathaswamy Temple with its record-length pillared corridor, the Pamban rail bridge, Dhanushkodi's ghost town and beach, and holy bathing tanks.",
+about:"One of Hinduism's Char Dham pilgrimage sites, Rameswaram is built around the Ramanathaswamy Temple, whose corridors — the longest of any Hindu temple — lead pilgrims through a maze of carved granite pillars.",
+images:[
+"https://i.pinimg.com/736x/0b/12/62/0b1262bcc9a85d2f1f7097d1e6634a85.jpg",
+fp("Corridors of Rameshwaram temple.jpg"),
+"https://i.pinimg.com/736x/53/60/4f/53604f8ae0648d3b9da0c9bdcd1edd81.jpg",
+"https://i.pinimg.com/1200x/4d/c8/50/4dc850865020ea32ffd6ed72ed26d3a3.jpg"
+],
+mapQuery:"Ramanathaswamy Temple, Rameswaram, Tamil Nadu, India",
+things:"Walk the thousand-pillar corridor of the Ramanathaswamy Temple, cross the Pamban Bridge for sea views, and visit the abandoned town of Dhanushkodi at the island's tip.",
+reach:"Madurai Airport is the nearest airport (about 170 km); Rameswaram has its own railway station connected via the Pamban Bridge.",
+food:"Try fresh seafood curries from the coastal shacks, along with the traditional pilgrim thalis served near the temple.",
+extraImages:[
+"https://i.pinimg.com/1200x/4d/c8/50/4dc850865020ea32ffd6ed72ed26d3a3.jpg",
+fp("Corridors of Rameshwaram temple.jpg"),
+"https://i.pinimg.com/736x/53/60/4f/53604f8ae0648d3b9da0c9bdcd1edd81.jpg"
+]
+},
+
+mahabalipuram:{
+title:"Mahabalipuram",
+location:"Mahabalipuram, also called Mamallapuram, is a coastal town about 60 km south of Chennai on the Bay of Bengal.",
+bestTime:"November to February is most comfortable for exploring the open-air rock-cut monuments under the coastal sun.",
+highlights:"The 8th-century Shore Temple, the Pancha Rathas monolithic chariots, Arjuna's Penance rock relief, and Krishna's Butter Ball boulder.",
+about:"A UNESCO World Heritage Site, Mahabalipuram was a major port of the Pallava dynasty, and its rock-cut temples and reliefs — carved directly from granite outcrops — remain some of the finest examples of early Dravidian architecture.",
+images:[
+"https://i.pinimg.com/736x/f8/2d/42/f82d42937e93b063c9e5244c5222eea4.jpg",
+"https://i.pinimg.com/736x/af/d2/52/afd252fdc6966191733ac682df645844.jpg",
+"https://i.pinimg.com/1200x/dc/e5/63/dce5634afd8c4367c25d10adbfda4a6a.jpg"
+],
+mapQuery:"Shore Temple, Mahabalipuram, Tamil Nadu, India",
+things:"Watch the sunrise behind the Shore Temple, explore the Pancha Rathas chariot temples, and see the giant relief of Arjuna's Penance carved into open rock.",
+reach:"Chennai International Airport is the nearest airport (about 60 km), with frequent buses and taxis running down the East Coast Road.",
+food:"Beachside seafood shacks serve fresh grilled fish and prawns, a natural match for the town's coastal setting.",
+extraImages:[
+"https://i.pinimg.com/736x/f8/2d/42/f82d42937e93b063c9e5244c5222eea4.jpg",
+"https://i.pinimg.com/736x/af/d2/52/afd252fdc6966191733ac682df645844.jpg",
+"https://i.pinimg.com/1200x/dc/e5/63/dce5634afd8c4367c25d10adbfda4a6a.jpg"
+]
+},
+
+kanyakumari:{
+title:"Kanyakumari",
+location:"Kanyakumari sits at the southernmost tip of mainland India, where the Arabian Sea, Bay of Bengal, and Indian Ocean are said to meet.",
+bestTime:"October to February offers the clearest skies for the famous sunrise-and-sunset views over the confluence of seas.",
+highlights:"The Vivekananda Rock Memorial, the towering Thiruvalluvar Statue, the Kanyakumari Amman Temple, and simultaneous sunrise-sunset views around full moon days.",
+about:"India's southern tip has long drawn pilgrims and travellers alike, with a rock-island memorial to Swami Vivekananda and a 41-metre statue of the Tamil poet-saint Thiruvalluvar rising just offshore.",
+images:[
+"https://i.pinimg.com/736x/56/d3/37/56d3373ff17c16e66e7f840b979e5c78.jpg",
+"https://i.pinimg.com/1200x/27/55/34/275534dfe5a1313a23fd2f3f76704b34.jpg",
+"https://i.pinimg.com/736x/43/18/6c/43186c7a0d4e00649e4ca0bd6dce6e8e.jpg"
+],
+mapQuery:"Kanyakumari, Tamil Nadu, India",
+things:"Take the short ferry out to Vivekananda Rock and the Thiruvalluvar Statue, watch the sunset over the meeting of the seas, and visit the nearby Kanyakumari Amman Temple.",
+reach:"Trivandrum Airport is the nearest airport (about 85 km); Kanyakumari also has its own railway station at the end of the southern line.",
+food:"Try the local seafood and a traditional Tamil banana-leaf meal, best enjoyed with a sea view at one of the shorefront eateries.",
+extraImages:[
+"https://i.pinimg.com/736x/56/d3/37/56d3373ff17c16e66e7f840b979e5c78.jpg",
+"https://i.pinimg.com/1200x/27/55/34/275534dfe5a1313a23fd2f3f76704b34.jpg",
+"https://i.pinimg.com/736x/43/18/6c/43186c7a0d4e00649e4ca0bd6dce6e8e.jpg"
+]
+},
+
+thanjavur:{
+title:"Thanjavur",
+location:"Thanjavur, the old Chola capital, lies in the fertile Kaveri delta of central Tamil Nadu.",
+bestTime:"November to February brings cooler, drier weather that suits walking the temple complex and old palace grounds.",
+highlights:"The Brihadeeswarar Temple (the 'Big Temple'), the Thanjavur Royal Palace, the Saraswathi Mahal Library, and the town's tradition of bronze casting and classical painting.",
+about:"Built by the Chola king Rajaraja I around 1010 CE, the Brihadeeswarar Temple's towering vimana — carved from granite without modern lifting equipment — remains one of the engineering marvels of medieval India, and the city is still a living centre of Carnatic music and classical arts.",
+images:[
+"https://i.pinimg.com/736x/7c/c3/82/7cc382113315a389aa7aba5b9c703fad.jpg",
+"https://i.pinimg.com/736x/e9/a3/73/e9a373c173bd46277e082b82ef08fc44.jpg",
+"https://i.pinimg.com/736x/36/bc/3e/36bc3ea596a0c00f134e34d3b6e8f2d8.jpg"
+],
+mapQuery:"Brihadeeswarar Temple, Thanjavur, Tamil Nadu, India",
+things:"Walk the vast temple courtyard around the Big Temple at sunset, browse the old Thanjavur Palace and its Saraswathi Mahal Library, and look out for artisans practising the town's traditional bronze and painting crafts.",
+reach:"Tiruchirappalli Airport is the nearest airport (about 60 km), and Thanjavur has a well-connected railway junction of its own.",
+food:"Try a traditional Thanjavur-style vegetarian thali, along with sweet treats like Thanjavur's local variety of halwa.",
+extraImages:[
+"https://i.pinimg.com/736x/7c/c3/82/7cc382113315a389aa7aba5b9c703fad.jpg",
+"https://i.pinimg.com/736x/e9/a3/73/e9a373c173bd46277e082b82ef08fc44.jpg",
+"https://i.pinimg.com/736x/36/bc/3e/36bc3ea596a0c00f134e34d3b6e8f2d8.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

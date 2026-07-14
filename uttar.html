@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uttarakhand Tourism — Devbhoomi, Land of the Gods</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-green:#0d3b2e;
+    --forest:#1a5c45;
+    --river-blue:#2e7d9a;
+    --saffron:#e8b84b;
+    --sand:#f6f1e4;
+    --ink:#0f2027;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#0d3b2e,#1a5c45,#2e7d9a,#5aa9c4);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(6,24,19,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(6,24,19,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--saffron) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--saffron);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(6,20,16,0.55), rgba(6,20,16,0.55)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Ganga ghats, Laxman jhula, Rishikesh.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--saffron);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--river-blue);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(46,125,154,0.7);
+    background:#25647d;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--saffron);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#eaf5f1,#c3e6d8 40%,#7fc9b8);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-green);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#2f4f45;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(6,24,19,0.75);
+    color:var(--saffron);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#0a2b21,#1a5c45);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--saffron);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--saffron);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--saffron);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--saffron);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--saffron);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(6,24,19,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">Uttarakhand</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Uttarakhand Tourism</p>
+<h1>Devbhoomi</h1>
+<p class="tagline">The Ganga's source, snow-bound shrines, misty hill towns, and forests where tigers still roam.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Uttarakhand</h2>
+<p class="subtitle">A Himalayan state known as the "Land of the Gods"</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Uttarakhand sits in the northern Himalayas, bordered by Tibet to the north, Nepal to the east, and the plains of Uttar Pradesh to the south.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>March to June suits hill stations and high-altitude shrines, while September to November brings clear post-monsoon mountain views.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for the source of the Ganga, the Char Dham pilgrimage circuit, colonial-era hill stations, alpine meadows, and dense forests protecting Bengal tigers.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/736x/b2/5d/9c/b25d9c607bf9be73ba08ed40f52fd075.jpg" class="img-fluid rounded" style="max-height:300px; background:white; padding:10px;">
+<p class="mt-2 fw-bold">Uttarakhand on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('rishikesh')">
+<span class="tag">Yoga Capital</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganga ghats, Laxman jhula, Rishikesh.jpg">
+<div class="name">Rishikesh</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('haridwar')">
+<span class="tag">Pilgrimage</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Har Ki Pauri, Haridwar.jpg">
+<div class="name">Haridwar</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('nainital')">
+<span class="tag">Lake Town</span>
+<img src="https://i.pinimg.com/736x/21/a4/1b/21a41b4356cb7541ebab7d8bae2fb187.jpg">
+<div class="name">Nainital</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('mussoorie')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/1200x/9b/eb/9c/9beb9cd9cf9a808ef31ba9be0b87384d.jpg">
+<div class="name">Mussoorie</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('valleyofflowers')">
+<span class="tag">UNESCO Site</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Valley of flowers uttaranchal full view.JPG">
+<div class="name">Valley of Flowers</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kedarnath')">
+<span class="tag">Pilgrimage</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/The kedarnath temple and himalyas .jpg">
+<div class="name">Kedarnath</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('badrinath')">
+<span class="tag">Pilgrimage</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Badrinath Temple (front view).JPG">
+<div class="name">Badrinath</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('corbett')">
+<span class="tag">Wildlife</span>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/A Bengal Tiger spotted in Jim Corbett National Park, Uttarakhand, India.jpg">
+<div class="name">Jim Corbett</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Himalayan Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganga ghats, Laxman jhula, Rishikesh.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Ganga at Rishikesh</h5>
+<p>The river's first major town after leaving the mountains.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Har Ki Pauri, Haridwar.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Har Ki Pauri</h5>
+<p>The sacred ghat where the evening Ganga Aarti is held.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Valley of flowers uttaranchal full view.JPG" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Valley of Flowers</h5>
+<p>An alpine meadow bursting into bloom each monsoon.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Badrinath Temple (front view).JPG" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Badrinath Temple</h5>
+<p>One of Hinduism's four sacred Char Dham sites.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🏔️ Uttarakhand Tourism &middot; Explore Devbhoomi &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function fp(name){
+return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+rishikesh:{
+title:"Rishikesh",
+location:"Rishikesh sits where the Ganga first flows out of the Himalayan foothills, in Dehradun district, about 25 km from Haridwar.",
+bestTime:"September to November and February to April offer the most comfortable weather for river activities and ashram visits.",
+highlights:"Laxman Jhula and Ram Jhula suspension bridges, white-water rafting on the Ganga, riverside ashrams, evening Ganga Aarti, and the town's global reputation as a yoga centre.",
+about:"Known as the Yoga Capital of the World, Rishikesh has drawn pilgrims and spiritual seekers for centuries to its riverside ashrams, and more recently has become a hub for rafting, bungee jumping, and other Himalayan river adventure sports.",
+images:[
+fp("Ganga ghats, Laxman jhula, Rishikesh.jpg"),
+"https://i.pinimg.com/736x/86/0f/32/860f32e993227892f6cc7d1858e457e7.jpg",
+fp("Ganga Arti at Rishikesh.jpg")
+],
+mapQuery:"Rishikesh, Uttarakhand, India",
+things:"Walk across the iron Laxman Jhula bridge, take a white-water rafting trip down the Ganga, and join the evening Ganga Aarti at one of the riverside ashrams.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 20 km), and Rishikesh has its own railway station well connected to Haridwar and Delhi.",
+food:"Rishikesh is strictly vegetarian and alcohol-free; try a thali at one of the ashram cafés or a fresh fruit lassi by the riverside.",
+extraImages:[
+fp("Ganga ghats, Laxman jhula, Rishikesh.jpg"),
+fp("Boat on the Ganges near Lakshman Jhula, Rishikesh, Uttarakhand, India.jpg"),
+fp("Ganga Arti at Rishikesh.jpg")
+]
+},
+
+haridwar:{
+title:"Haridwar",
+location:"Haridwar sits where the Ganga leaves the Himalayas and enters the northern plains, in the Uttarakhand foothills bordering Uttar Pradesh.",
+bestTime:"October to March is most comfortable, and the city hosts the Kumbh Mela once every twelve years, drawing millions of pilgrims.",
+highlights:"The Har Ki Pauri ghat and its evening Ganga Aarti, the Mansa Devi and Chandi Devi temples reached by cable car, and the bustling bazaars of the old town.",
+about:"One of the seven holiest places in Hinduism, Haridwar's name translates to 'Gateway to God', and its ghats along the Ganga have drawn pilgrims for ritual bathing for well over a thousand years.",
+images:[
+"https://i.pinimg.com/1200x/71/34/f1/7134f1cd70199499db6a581046b70a29.jpg",
+"https://i.pinimg.com/736x/4a/1e/41/4a1e41ba0999bd23df0423a78ebe3816.jpg",
+"https://i.pinimg.com/1200x/32/e1/b5/32e1b5b749d2fdf2e87ce180bcd20d9e.jpg"
+],
+mapQuery:"Har Ki Pauri, Haridwar, Uttarakhand, India",
+things:"Attend the evening Ganga Aarti at Har Ki Pauri, take the cable car up to Mansa Devi Temple for valley views, and browse the old town's bazaars for brassware and sweets.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 35 km), and Haridwar Junction is a major railway hub on the line from Delhi.",
+food:"Try Haridwar's famous kachori-sabzi for breakfast and the sweet aloo puri thali sold near the ghats.",
+extraImages:[
+"https://i.pinimg.com/1200x/71/34/f1/7134f1cd70199499db6a581046b70a29.jpg",
+"https://i.pinimg.com/736x/4a/1e/41/4a1e41ba0999bd23df0423a78ebe3816.jpg",
+"https://i.pinimg.com/1200x/32/e1/b5/32e1b5b749d2fdf2e87ce180bcd20d9e.jpg"
+]
+},
+
+nainital:{
+title:"Nainital",
+location:"Nainital is a lake town in the Kumaon foothills of Uttarakhand, built around the crescent-shaped Naini Lake.",
+bestTime:"March to June offers pleasant weather for boating and lake walks, while December brings a chance of snowfall on the surrounding hills.",
+highlights:"Boating on Naini Lake, the Mall Road promenade, Naina Devi Temple, viewpoints like Tiffin Top and Snow View, and the nearby Bhimtal and Sattal lakes.",
+about:"Developed as a British hill station in the 1840s around a natural lake said to be one of the Shakti Peeths of Hindu mythology, Nainital remains one of Kumaon's most popular retreats, with the lake still at the heart of town life.",
+images:[
+"https://i.pinimg.com/1200x/9a/a0/d6/9aa0d625c8eaaf053fdbc3a93cbf76be.jpg",
+"https://i.pinimg.com/736x/fd/2e/5e/fd2e5e956d7bd105854b4f10e363932a.jpg",
+"https://i.pinimg.com/736x/4b/b2/e9/4bb2e922195c50b0cc4afb59c2ffe5bb.jpg"
+],
+mapQuery:"Nainital, Uttarakhand, India",
+things:"Row a boat across Naini Lake, walk the Mall Road promenade at sunset, and take the ropeway or a short trek up to Snow View for a wider mountain panorama.",
+reach:"Pantnagar Airport is the nearest airport (about 65 km), and Kathgodam is the nearest railway station, about 35 km away.",
+food:"Try Kumaoni dishes like bhatt ki churkani (black soybean curry) alongside a hot cup of local Kumaoni tea.",
+extraImages:[
+"https://i.pinimg.com/1200x/9a/a0/d6/9aa0d625c8eaaf053fdbc3a93cbf76be.jpg",
+"https://i.pinimg.com/736x/fd/2e/5e/fd2e5e956d7bd105854b4f10e363932a.jpg",
+"https://i.pinimg.com/736x/4b/b2/e9/4bb2e922195c50b0cc4afb59c2ffe5bb.jpg"
+]
+},
+
+mussoorie:{
+title:"Mussoorie",
+location:"Mussoorie is a hill station in Dehradun district, perched at about 1,825 metres in the Garhwal Himalayas.",
+bestTime:"March to June suits sightseeing before the monsoon, while September to November gives the clearest Himalayan views.",
+highlights:"Gun Hill's cable car and viewpoint, Kempty Falls, the colonial-era Mall Road, and panoramic Himalayan views from the Mussoorie-Dhanaulti road.",
+about:"Known as the 'Queen of the Hills', Mussoorie was built up as a British colonial retreat in the 19th century and remains a popular gateway hill station, with the snow-capped Himalayan range visible on clear days from its ridgelines.",
+images:[
+"https://i.pinimg.com/1200x/9b/eb/9c/9beb9cd9cf9a808ef31ba9be0b87384d.jpg",
+"https://i.pinimg.com/736x/8b/86/f5/8b86f59c904cb6873c211a2fc045e82a.jpg",
+"https://i.pinimg.com/1200x/03/df/16/03df16223fb85b7eadbe07a6aeb300ec.jpg"
+],
+mapQuery:"Mussoorie, Uttarakhand, India",
+things:"Ride the cable car up to Gun Hill for panoramic views, cool off at Kempty Falls, and stroll the Mall Road in the evening.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 55 km), with Dehradun railway station a similar distance away.",
+food:"Try Garhwali dishes like phaanu (a slow-cooked lentil preparation) alongside Mall Road's famous bun-omelette stalls.",
+extraImages:[
+"https://i.pinimg.com/1200x/9b/eb/9c/9beb9cd9cf9a808ef31ba9be0b87384d.jpg",
+"https://i.pinimg.com/736x/8b/86/f5/8b86f59c904cb6873c211a2fc045e82a.jpg",
+"https://i.pinimg.com/1200x/03/df/16/03df16223fb85b7eadbe07a6aeb300ec.jpg"
+]
+},
+
+valleyofflowers:{
+title:"Valley of Flowers",
+location:"The Valley of Flowers National Park lies in Chamoli district, a high-altitude meadow reached via a trek from Govindghat near Joshimath.",
+bestTime:"Mid-July to mid-September is the only window when the valley is open and its alpine flowers are in full bloom.",
+highlights:"Hundreds of species of Himalayan wildflowers in bloom, dramatic surrounding peaks, the nearby Hemkund Sahib Sikh shrine, and rare wildlife including the elusive snow leopard.",
+about:"A UNESCO World Heritage Site alongside neighbouring Nanda Devi National Park, this high-altitude meadow bursts into a carpet of wildflowers each monsoon, a sight so striking it was popularised internationally after being 'rediscovered' by mountaineers in the 1930s.",
+images:[
+fp("Valley of flowers uttaranchal full view.JPG"),
+fp("Valley of flowers.JPG"),
+"https://i.pinimg.com/736x/5b/92/41/5b92417bb9c55c48098396872a117a86.jpg",
+],
+mapQuery:"Valley of Flowers National Park, Uttarakhand, India",
+things:"Trek in from Govindghat via Ghangaria to reach the valley, spend a full day walking among the blooms, and consider the side trip up to Hemkund Sahib if time and stamina allow.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 295 km); the trek begins at Govindghat, reached by road from Rishikesh or Haridwar.",
+food:"Ghangaria's small guesthouses serve simple vegetarian meals suited to trekkers refuelling before or after the valley walk.",
+extraImages:[
+fp("Valley of flowers uttaranchal full view.JPG"),
+fp("Valley of flowers.JPG"),
+fp("ValleyofFlowers FlowerwithBees.JPG")
+]
+},
+
+kedarnath:{
+title:"Kedarnath",
+location:"Kedarnath sits at the head of the Mandakini valley in Rudraprayag district, at an elevation of around 3,580 metres in the Garhwal Himalayas.",
+bestTime:"May to June and September to October are the only months the temple is open and accessible, before the winter snow closes the route.",
+highlights:"The ancient stone Kedarnath Temple, one of the twelve Jyotirlingas of Shiva, dramatic snow-peak backdrops ",
+about:"One of the most revered Shiva shrines in India and part of both the Char Dham and Panch Kedar pilgrimage circuits, the temple sits alone against a wall of snow-capped peaks, reached only by a demanding mountain trek or helicopter.",
+images:[
+fp("The kedarnath temple and himalyas .jpg"),
+"https://i.pinimg.com/736x/24/ae/67/24ae676d43e08c2147926ba95aea1ce3.jpg",
+"https://i.pinimg.com/736x/74/c8/32/74c8324f2a3b31f2cfa30606d679a869.jpg"
+],
+mapQuery:"Kedarnath Temple, Uttarakhand, India",
+things:"Trek the roughly 16 km route from Gaurikund (or take a helicopter for a shorter journey), attend the morning aarti at the temple, and take in the view of the Kedarnath massif behind the shrine.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 240 km); most pilgrims travel by road to Gaurikund and trek or take a pony or helicopter from there.",
+food:"Simple vegetarian meals are available at guesthouses along the trek route; carry warm snacks, as options thin out closer to the temple.",
+extraImages:[
+fp("The kedarnath temple and himalyas .jpg"),
+"https://i.pinimg.com/736x/24/ae/67/24ae676d43e08c2147926ba95aea1ce3.jpg",
+"https://i.pinimg.com/736x/74/c8/32/74c8324f2a3b31f2cfa30606d679a869.jpg"
+]
+},
+
+badrinath:{
+title:"Badrinath",
+location:"Badrinath sits in the Garhwal Himalayas near the Tibet border, in Chamoli district, at an elevation of around 3,100 metres.",
+bestTime:"May to June and September to October are when the temple is open, before winter snow seals off the high mountain roads.",
+highlights:"The colourful Badrinath Temple dedicated to Vishnu, the hot springs of Tapt Kund at its base, and the dramatic Neelkanth peak rising behind the town.",
+about:"One of the four Char Dham sites and among the holiest Vishnu shrines in India, Badrinath's brightly painted temple stands on the banks of the Alaknanda River, framed by the towering Neelkanth peak.",
+images:[
+fp("Badrinath Temple (front view).JPG"),
+"https://i.pinimg.com/736x/43/ff/a5/43ffa501e33033c6154b03cb2c29f577.jpg",
+fp("Badrinath Temple.JPG")
+],
+mapQuery:"Badrinath Temple, Uttarakhand, India",
+things:"Bathe in the naturally warm waters of Tapt Kund before entering the temple, join the morning or evening aarti, and take in the view of Neelkanth peak from the temple courtyard.",
+reach:"Jolly Grant Airport in Dehradun is the nearest airport (about 320 km); the final stretch is reached by mountain road via Joshimath.",
+food:"Simple vegetarian thalis are served at guesthouses in town, along with prasad sweets sold near the temple.",
+extraImages:[
+fp("Badrinath Temple (front view).JPG"),
+"https://i.pinimg.com/736x/43/ff/a5/43ffa501e33033c6154b03cb2c29f577.jpg",
+fp("Badrinathji temple.JPG")
+]
+},
+
+corbett:{
+title:"Jim Corbett National Park",
+location:"Jim Corbett National Park lies in Nainital district at the foothills of the western Himalayas, centred on the Ramganga river valley.",
+bestTime:"November to June is open for safaris, with the driest months of March to June generally best for tiger sightings at waterholes.",
+highlights:"India's oldest national park and the birthplace of Project Tiger, jeep and canter safaris through sal forest and grassland, Bengal tigers, elephants, and rich birdlife.",
+about:"Established in 1936 as India's first national park and later renamed for hunter-turned-conservationist Jim Corbett, this reserve protects a core population of Bengal tigers alongside elephants, leopards, and over 600 recorded bird species.",
+images:[
+fp("A Bengal Tiger spotted in Jim Corbett National Park, Uttarakhand, India.jpg"),
+fp("Images of Tiger at Jim Corbett National Park.jpg"),
+fp("Wildlife of Jim Corbett National Park.jpg")
+],
+mapQuery:"Jim Corbett National Park, Uttarakhand, India",
+things:"Book an early-morning jeep safari into the Dhikala or Bijrani zones, watch for elephants along the Ramganga riverbed, and keep an eye out for the park's varied raptors and kingfishers.",
+reach:"Pantnagar Airport is the nearest airport (about 50 km), and Ramnagar is the closest railway station, right at the park's edge.",
+food:"Forest lodges typically serve simple home-style Kumaoni and North Indian meals; Ramnagar town has a wider range of options before or after a safari.",
+extraImages:[
+fp("A Bengal Tiger spotted in Jim Corbett National Park, Uttarakhand, India.jpg"),
+fp("Jim Corbett National Park (India).jpg"),
+fp("Langoors of jim corbett national park.jpg")
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

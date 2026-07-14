@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sikkim Tourism — Where the Clouds Touch the Earth</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-green:#12301f;
+    --forest:#2c5c3e;
+    --maroon:#7a2f3a;
+    --gold:#d9a441;
+    --sand:#f0ecdd;
+    --ink:#0e1f16;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#12301f,#2c5c3e,#3f7350,#7a2f3a);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(9,22,15,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(9,22,15,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(8,18,12,0.55), rgba(8,18,12,0.55)),url("https://i.pinimg.com/736x/9e/71/0b/9e710b6d26b091ab28f531151844c655.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--forest);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(217,164,65,0.6);
+    background:#3d7a53;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#e9f2ec,#c3ddce 40%,#8fc3a4);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-green);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#1f4a30;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(9,22,15,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#0d2216,#3f7350);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(9,22,15,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">SIKKIM</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Sikkim Tourism</p>
+<h1>Where the Clouds Touch the Earth</h1>
+<p class="tagline">Snow-crowned Kanchenjunga, hidden monasteries, alpine lakes, and valleys blooming with rhododendrons.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Sikkim</h2>
+<p class="subtitle">A small Himalayan state guarding India's third-highest peak</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Sikkim is a small Himalayan state in northeastern India, bordered by Nepal, Tibet, and Bhutan, cradled beneath Mount Kanchenjunga.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>March to May and October to mid-December are best, offering clear mountain views and blooming rhododendrons in spring.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for Kanchenjunga views, Buddhist monasteries, high-altitude lakes, organic farms, and being India's first fully organic state.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/1200x/e1/ae/fe/e1aefe4f90e16cfe7ea14ba883ed9869.jpg" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">Sikkim on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different worlds</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('gangtok')">
+<span class="tag">Capital City</span>
+<img src="https://i.pinimg.com/1200x/9c/ee/a5/9ceea5fed88f34b6efbc7a87cc575f3c.jpg">
+<div class="name">Gangtok</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('tsomgo')">
+<span class="tag">Alpine Lake</span>
+<img src="https://i.pinimg.com/1200x/99/c7/82/99c782f002b5e92761c9bd35b63eb598.jpg">
+<div class="name">Tsomgo Lake</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('yumthang')">
+<span class="tag">Valley of Flowers</span>
+<img src="https://i.pinimg.com/736x/62/ef/fd/62effd20c41297ed82521a6ee9934fee.jpg">
+<div class="name">Yumthang Valley</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('pelling')">
+<span class="tag">Kanchenjunga Views</span>
+<img src="https://i.pinimg.com/736x/9c/2f/37/9c2f3746e749f62b64c8ac2bae36f87d.jpg">
+<div class="name">Pelling</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('lachung')">
+<span class="tag">Mountain Village</span>
+<img src="https://i.pinimg.com/736x/dc/7d/36/dc7d36e85e63fff3d6475ce4cdad6b6d.jpg">
+<div class="name">Lachung</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('nathula')">
+<span class="tag">Himalayan Pass</span>
+<img src="https://i.pinimg.com/1200x/8e/28/9b/8e289b2443404cd55d7067d54832cee6.jpg">
+<div class="name">Nathula Pass</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('ravangla')">
+<span class="tag">Buddha Park</span>
+<img src="https://i.pinimg.com/1200x/92/5b/03/925b031d7dcb53d0d70f71ddfe228967.jpg">
+<div class="name">Ravangla</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('namchi')">
+<span class="tag">Pilgrim Town</span>
+<img src="https://i.pinimg.com/1200x/37/b5/73/37b573edf8e5b0615c03b0df7710c35f.jpg">
+<div class="name">Namchi</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Himalayan Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/9e/f1/78/9ef17842eacb419de2a1344924dfbcfe.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Kanchenjunga</h5>
+<p>The world's third-highest peak at dawn.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/9c/ee/a5/9ceea5fed88f34b6efbc7a87cc575f3c.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Gangtok</h5>
+<p>Prayer flags strung across the capital.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/62/ef/fd/62effd20c41297ed82521a6ee9934fee.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Yumthang Valley</h5>
+<p>Rhododendrons blooming against snow peaks.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/99/c7/82/99c782f002b5e92761c9bd35b63eb598.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Tsomgo Lake</h5>
+<p>A glacial lake mirroring the mountains.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🙏 Sikkim Tourism &middot; Where the Clouds Touch the Earth &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+gangtok:{
+title:"Gangtok",
+location:"Gangtok is the capital of Sikkim, perched on a ridge in the eastern Himalayas with views toward Mount Kanchenjunga.",
+bestTime:"March to May and October to December are best for clear skies and pleasant temperatures.",
+highlights:"MG Marg, Rumtek Monastery, Tashi View Point, Ganesh Tok, and the Himalayan Zoological Park.",
+about:"Gangtok is a lively hill capital where Buddhist monasteries sit alongside modern cafes and a pedestrian-only main street. It's the natural base for exploring the rest of Sikkim.",
+images:[
+"https://i.pinimg.com/736x/72/e7/1b/72e71b9785359f5dca2df7508c9019c0.jpg",
+"https://i.pinimg.com/1200x/37/b5/73/37b573edf8e5b0615c03b0df7710c35f.jpg",
+"https://i.pinimg.com/736x/9c/03/f0/9c03f01d1e0dc4cd0da120d382d9080c.jpg"
+],
+mapQuery:"Gangtok, Sikkim, India",
+things:"Stroll the pedestrian-only MG Marg in the evening, visit the golden-roofed Rumtek Monastery, and catch sunrise views of Kanchenjunga from Tashi View Point.",
+reach:"Nearest airport is Pakyong, about 30 km away; nearest railhead is New Jalpaiguri, roughly 125 km away with taxis onward.",
+food:"Try Sikkimese momos and thukpa, along with fermented millet drink tongba served in a wooden mug.",
+extraImages:[
+"https://i.pinimg.com/736x/72/e7/1b/72e71b9785359f5dca2df7508c9019c0.jpg",
+"https://i.pinimg.com/1200x/37/b5/73/37b573edf8e5b0615c03b0df7710c35f.jpg",
+"https://i.pinimg.com/736x/9c/03/f0/9c03f01d1e0dc4cd0da120d382d9080c.jpg"
+]
+},
+
+tsomgo:{
+title:"Tsomgo Lake",
+location:"Tsomgo Lake, also called Changu Lake, sits at around 12,400 feet in East Sikkim, close to the Indo-China border.",
+bestTime:"April to May and October to December offer the clearest views; the lake often freezes in winter.",
+highlights:"Glacial lake views, yak rides, snow-capped surrounding peaks, and proximity to Nathula Pass.",
+about:"Tsomgo Lake is a sacred glacial lake that changes color with the seasons, framed by steep Himalayan slopes. Its stillness and altitude make it one of Sikkim's most photographed spots.",
+images:[
+"https://i.pinimg.com/1200x/99/c7/82/99c782f002b5e92761c9bd35b63eb598.jpg",
+"https://i.pinimg.com/736x/c5/af/a9/c5afa9d9b54256851fdb112aa5116ce4.jpg",
+"https://i.pinimg.com/1200x/4a/90/7e/4a907e966a5b7bc00248865e172cecb3.jpg"
+],
+mapQuery:"Tsomgo Lake, Sikkim, India",
+things:"Walk along the lake's edge, take a short yak ride for photos, and combine the visit with a permitted trip to nearby Nathula Pass.",
+reach:"Reached by road from Gangtok, about 40 km away; an Inner Line Permit is required and arranged through registered travel agents.",
+food:"Warm cups of butter tea and instant noodles are available from small stalls near the lake.",
+extraImages:[
+"https://i.pinimg.com/1200x/99/c7/82/99c782f002b5e92761c9bd35b63eb598.jpg",
+"https://i.pinimg.com/736x/c5/af/a9/c5afa9d9b54256851fdb112aa5116ce4.jpg",
+"https://i.pinimg.com/1200x/4a/90/7e/4a907e966a5b7bc00248865e172cecb3.jpg"
+]
+},
+
+yumthang:{
+title:"Yumthang Valley",
+location:"Yumthang Valley lies in North Sikkim, along the Teesta River, often called the Valley of Flowers.",
+bestTime:"February to June is best, when rhododendrons and primulas blanket the valley in bloom.",
+highlights:"Rhododendron sanctuary, hot springs, Zero Point snow views, and yak-grazing meadows.",
+about:"Yumthang Valley bursts into color each spring, when the surrounding hillsides fill with wild rhododendrons and alpine flowers against a backdrop of snow peaks.",
+images:[
+"https://i.pinimg.com/1200x/7e/aa/28/7eaa2858dc6aec63edcd1858225d5647.jpg",
+"https://i.pinimg.com/736x/3b/7d/6a/3b7d6ae6e272bc55d8f54890633ab343.jpg",
+"https://i.pinimg.com/736x/93/ba/39/93ba39a735eb22cfd3543769e2911837.jpg"
+],
+mapQuery:"Yumthang Valley, Sikkim, India",
+things:"Walk through the rhododendron sanctuary in bloom season, soak in the natural hot springs, and continue on to Zero Point for snow at high altitude.",
+reach:"Reached by road from Lachung, around 24 km away, itself a full day's drive from Gangtok; an Inner Line Permit is required.",
+food:"Simple North Sikkimese fare including thukpa and momos is served at guesthouses in nearby Lachung.",
+extraImages:[
+"https://i.pinimg.com/1200x/7e/aa/28/7eaa2858dc6aec63edcd1858225d5647.jpg",
+"https://i.pinimg.com/736x/3b/7d/6a/3b7d6ae6e272bc55d8f54890633ab343.jpg",
+"https://i.pinimg.com/736x/93/ba/39/93ba39a735eb22cfd3543769e2911837.jpg"
+]
+},
+
+pelling:{
+title:"Pelling",
+location:"Pelling is a small town in West Sikkim, known for having some of the closest and clearest views of Mount Kanchenjunga.",
+bestTime:"October to December and March to May give the clearest mountain views with minimal cloud cover.",
+highlights:"Kanchenjunga sunrise views, Pemayangtse Monastery, Skywalk glass bridge, and Rabdentse ruins.",
+about:"Pelling is a quiet hill town built almost entirely around its views, with Kanchenjunga dominating the skyline on clear mornings. It's also close to some of Sikkim's oldest monasteries and ruined royal capitals.",
+images:[
+"https://i.pinimg.com/736x/9c/2f/37/9c2f3746e749f62b64c8ac2bae36f87d.jpg",
+"https://i.pinimg.com/736x/40/d2/a0/40d2a036c04f6a35486f49e2fea3d6a9.jpg",
+"https://i.pinimg.com/736x/97/a5/36/97a53624a3506d2a0a0a6df4f561934a.jpg"
+],
+mapQuery:"Pelling, Sikkim, India",
+things:"Watch sunrise over Kanchenjunga, visit the centuries-old Pemayangtse Monastery, and walk the glass Skywalk bridge for valley views.",
+reach:"Nearest airport is Pakyong, about 75 km away; nearest railhead is New Jalpaiguri, roughly 150 km away with taxis onward.",
+food:"Try Sikkimese-Nepali dishes like gundruk soup made from fermented leafy greens, common in West Sikkim.",
+extraImages:[
+"https://i.pinimg.com/736x/9c/2f/37/9c2f3746e749f62b64c8ac2bae36f87d.jpg",
+"https://i.pinimg.com/736x/40/d2/a0/40d2a036c04f6a35486f49e2fea3d6a9.jpg",
+"https://i.pinimg.com/736x/97/a5/36/97a53624a3506d2a0a0a6df4f561934a.jpg"
+]
+},
+
+lachung:{
+title:"Lachung",
+location:"Lachung is a remote mountain village in North Sikkim, along the Lachung River, serving as the gateway to Yumthang Valley.",
+bestTime:"March to June and October to December are best, though the village is a base year-round for valley trips.",
+highlights:"Traditional Sikkimese wooden houses, Lachung Monastery, apple orchards, and access to Yumthang and Zero Point.",
+about:"Lachung is a small, traditional village of terraced fields and wooden houses tucked into a steep Himalayan valley. It exists mainly as a peaceful overnight base for travelers heading into Yumthang Valley.",
+images:[
+"https://i.pinimg.com/736x/6f/b9/8e/6fb98e4165205048ec82eff395baddb7.jpg",
+"https://i.pinimg.com/736x/a7/79/67/a7796744df59ca3113a43730cdefe73e.jpg",
+"https://i.pinimg.com/736x/3b/de/aa/3bdeaaa9ab1d496581371a668b715fb2.jpg"
+],
+mapQuery:"Lachung, Sikkim, India",
+things:"Visit the red-and-gold Lachung Monastery, walk through terraced apple orchards, and use the village as a base for Yumthang and Zero Point trips.",
+reach:"Reached by road from Gangtok, around 120 km away, usually a full day's drive; an Inner Line Permit is required.",
+food:"Home-style Sikkimese meals of rice, lentils, and seasonal greens are served at village guesthouses.",
+extraImages:[
+"https://i.pinimg.com/736x/6f/b9/8e/6fb98e4165205048ec82eff395baddb7.jpg",
+"https://i.pinimg.com/736x/a7/79/67/a7796744df59ca3113a43730cdefe73e.jpg",
+"https://i.pinimg.com/736x/3b/de/aa/3bdeaaa9ab1d496581371a668b715fb2.jpg"
+]
+},
+
+nathula:{
+title:"Nathula Pass",
+location:"Nathula Pass sits at over 14,000 feet on the India-China border in East Sikkim, once part of the ancient Silk Route.",
+bestTime:"May to October offers the safest and clearest conditions; the pass often closes in heavy winter snow.",
+highlights:"India-China border viewpoint, war memorials, high-altitude scenery, and Silk Route history.",
+about:"Nathula Pass is a dramatic, wind-swept mountain pass that once carried traders along the old Silk Route between India and Tibet. Today it's a heavily guarded but permitted viewpoint on the international border.",
+images:[
+"https://i.pinimg.com/736x/4f/24/38/4f2438eba1c15808c30d8e1a9f34745b.jpg",
+"https://i.pinimg.com/1200x/fc/f7/36/fcf736329b03e31ef1ea3dee250b3c86.jpg",
+"https://i.pinimg.com/736x/d0/be/79/d0be79dba03b53f0af0ffe1bf53e237e.jpg"
+],
+mapQuery:"Nathula Pass, Sikkim, India",
+things:"View the India-China border markers, visit the small war memorial, and take in sweeping high-altitude views of the surrounding peaks.",
+reach:"Reached by road from Gangtok, about 55 km away; a special Protected Area Permit is mandatory and arranged through registered agents.",
+food:"Hot tea and light snacks are available at a small canteen near the pass; most travelers eat before or after in Gangtok.",
+extraImages:[
+"https://i.pinimg.com/736x/4f/24/38/4f2438eba1c15808c30d8e1a9f34745b.jpg",
+"https://i.pinimg.com/1200x/fc/f7/36/fcf736329b03e31ef1ea3dee250b3c86.jpg",
+"https://i.pinimg.com/736x/d0/be/79/d0be79dba03b53f0af0ffe1bf53e237e.jpg"
+]
+},
+
+ravangla:{
+title:"Ravangla",
+location:"Ravangla is a small town in South Sikkim, set on a ridge with panoramic views of the Kanchenjunga range.",
+bestTime:"March to May and October to December offer the clearest mountain views and mild weather.",
+highlights:"Buddha Park with its giant statue, Ralang Monastery, Maenam Hill trek, and tea gardens.",
+about:"Ravangla is a peaceful town centered around the striking 130-foot Buddha statue at Buddha Park, with panoramic Himalayan views and easy access to forested trekking trails.",
+images:[
+"https://i.pinimg.com/1200x/92/5b/03/925b031d7dcb53d0d70f71ddfe228967.jpg",
+"https://i.pinimg.com/736x/04/a7/31/04a7316061fdebe536833714fa027319.jpg",
+"https://i.pinimg.com/736x/f2/47/9c/f2479cf8b245ec5a711a1b8939179bcc.jpg"
+],
+mapQuery:"Ravangla, Sikkim, India",
+things:"Visit the giant Buddha statue at Buddha Park, tour the colorful Ralang Monastery, and trek through rhododendron forests on Maenam Hill.",
+reach:"Nearest airport is Pakyong, around 65 km away; nearest railhead is New Jalpaiguri, roughly 135 km away with taxis onward.",
+food:"Try local Sikkimese tea and simple vegetarian thalis served at small eateries near Buddha Park.",
+extraImages:[
+"https://i.pinimg.com/1200x/92/5b/03/925b031d7dcb53d0d70f71ddfe228967.jpg",
+"https://i.pinimg.com/736x/04/a7/31/04a7316061fdebe536833714fa027319.jpg",
+"https://i.pinimg.com/736x/f2/47/9c/f2479cf8b245ec5a711a1b8939179bcc.jpg"
+]
+},
+
+namchi:{
+title:"Namchi",
+location:"Namchi is a hill town in South Sikkim, known for its large pilgrimage statues and panoramic viewpoints.",
+bestTime:"March to May and October to December are best for clear skies over the surrounding hills.",
+highlights:"Char Dham replica pilgrimage site, giant Shiva statue at Solophok, Namchi Rock Garden, and Tendong Hill.",
+about:"Namchi has become a major pilgrimage destination, home to a giant Shiva statue and a replica of India's four sacred Char Dham shrines, all set against sweeping views of the southern Sikkim hills.",
+images:[
+"https://i.pinimg.com/1200x/11/62/cb/1162cba28418a3eaa344dd62176ffa08.jpg",
+"https://i.pinimg.com/1200x/ac/c7/0d/acc70d5539b711f51b7dd5133e7d63d2.jpg",
+"https://i.pinimg.com/1200x/43/a6/19/43a61967e5cfa2636dc758d57018baee.jpg"
+],
+mapQuery:"Namchi, Sikkim, India",
+things:"Visit the towering Shiva statue at Solophok, walk through the Char Dham replica pilgrimage complex, and hike up Tendong Hill for panoramic views.",
+reach:"Nearest airport is Pakyong, about 60 km away; nearest railhead is New Jalpaiguri, roughly 100 km away with taxis onward.",
+food:"Try Sikkimese thukpa and local dairy products, along with fresh produce from South Sikkim's farms.",
+extraImages:[
+"https://i.pinimg.com/1200x/11/62/cb/1162cba28418a3eaa344dd62176ffa08.jpg",
+"https://i.pinimg.com/1200x/ac/c7/0d/acc70d5539b711f51b7dd5133e7d63d2.jpg",
+"https://i.pinimg.com/1200x/43/a6/19/43a61967e5cfa2636dc758d57018baee.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

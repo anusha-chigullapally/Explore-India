@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Explore India</title>
+        <link rel = "stylesheet" href="style.css">
+        <!-- ✅ BOOTSTRAP CSS (REQUIRED) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--AOS-->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- ICONS -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+    <body>
+        <nav class="navbar">
+    <div class="logo">
+      <img src="img.png" >
+    </div>
+    <section>
+        <h1> Discover the beauty of India's tourist destinations</h1>
+    </section>
+    <div class="menu">
+        <a href="index.html"><b> &#127968 HOME</b></a>
+        <a href="places.html"><b> &#128205 PLACES</b></a>
+        <a href="explore.html"><b> &#127757 EXPLORE MORE</b></a>
+        <a href="about.html"><b> &#9432 ABOUT</b></a>
+        </div>
+        </nav>
+    </div>
+    <!--  HERO SECTION -->
+<div class="hero">
+
+
+<div id="heroCarousel" class="carousel slide carousel-fade"
+     data-bs-ride="carousel"
+     data-bs-interval="100"
+     data-bs-touch="true"
+     data-bs-pause="false">
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/08/2c/b7/082cb7700610eb306bcfb6e7e8a98769.jpg" class="d-block w-100">
+<div class="place-name">Beaches of India</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/df/c7/3e/dfc73ef9068e40541003879e3ada83f1.jpg" class="d-block w-100">
+<div class="place-name">Famous Attractions</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/9d/66/a6/9d66a69ddfa4a5313f3da3df137484a0.jpg" class="d-block w-100">
+<div class="place-name">Offbeat Destinations</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/62/16/3b/62163b69d711312639246a098d8352dc.jpg" class="d-block w-100">
+<div class="place-name">Spiritual India</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/f5/95/2f/f5952fd3ac101bfbc21320b4110c3a6a.jpg" class="d-block w-100">
+<div class="place-name">Adventure Places</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/f8/f6/8d/f8f68d87abcefe8c702d6a8fb890e62a.jpg" class="d-block w-100">
+<div class="place-name">Mountains</div>
+</div>
+
+<div class="carousel-item">
+<img src="" class="d-block w-100">
+<div class="place-name">Modern Cities</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/4d/c8/50/4dc850865020ea32ffd6ed72ed26d3a3.jpg" class="d-block w-100">
+<div class="place-name">Coastal Beauty</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/59/8a/aa/598aaa3be8c6d734c1fe37f209f2dc37.jpg" class="d-block w-100">
+<div class="place-name">Indian Villages</div>
+</div>
+
+</div>
+</div>
+
+<div class="hero-text">Explore India</div>
+
+</div>
+
+<!-- 🌍 DESTINATIONS TITLE -->
+<div class="main-title">Destinations to Explore in India</div>
+
+<!--search-box-->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search places...">
+    <button onclick="searchPlaces()">Search</button>
+</div>
+
+<!-- 🛕 SPIRITUAL TEMPLES -->
+<div class="section-heading">Spiritual Temples</div>
+
+<div class="card-slider">
+
+<div class="place-card" 
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/fd/e5/a9/fde5a9a8e96dc20d455067b22a02a04d.jpg"
+data-map="https://maps.google.com/?q=Tirupati"
+data-facts="Richest temple in world | Lord Venkateswara temple | Daily lakhs of devotees"
+data-famous="Tirupati laddu | Dravidian architecture | Seven hills location"
+data-about="Located in Andhra Pradesh | Major pilgrimage site | Spiritual capital of South India">
+<img src="https://i.pinimg.com/736x/fd/e5/a9/fde5a9a8e96dc20d455067b22a02a04d.jpg">
+<div class="card-title">Tirupati</div>
+</div>
+
+ <div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/e1/98/9f/e1989f4fc766b63dbb10f1244f253480.jpg"
+data-map="https://maps.google.com/?q=Kedarnath"
+data-facts="One of 12 Jyotirlingas | Located in Himalayas | Part of Char Dham"
+data-famous="Shiva temple | Snow mountains | Spiritual trekking"
+data-about="Located in Uttarakhand | Near Mandakini river | High altitude temple">
+<img src="https://i.pinimg.com/736x/e1/98/9f/e1989f4fc766b63dbb10f1244f253480.jpg">
+<div class="card-title">Kedarnath</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/94/59/a8/9459a814f795ed291bbcd3fa398ef665.jpg"
+data-map="https://maps.google.com/?q=Kashi Vishwanath Temple"
+data-facts="One of 12 Jyotirlingas | Located on banks of Ganga | Most sacred Shiva temple"
+data-famous="Ganga Aarti | Golden dome | Spiritual capital Varanasi"
+data-about="Located in Uttar Pradesh | Dedicated to Lord Shiva | Major pilgrimage for Hindus">
+<img src="https://i.pinimg.com/736x/94/59/a8/9459a814f795ed291bbcd3fa398ef665.jpg">
+<div class="card-title">Kashi Vishwanath</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/6b/0f/5b/6b0f5bfc66e445237a7b79ff1b06b9ff.jpg"
+data-map="https://maps.google.com/?q=Lepakshi Temple"
+data-facts="Hanging pillar mystery | Vijayanagara architecture | Monolithic Nandi"
+data-famous="Veerabhadra temple | Wall paintings | Stone carvings"
+data-about="Located in Andhra Pradesh | 16th century temple | Archaeological site">
+<img src="https://i.pinimg.com/736x/6b/0f/5b/6b0f5bfc66e445237a7b79ff1b06b9ff.jpg">
+<div class="card-title">Lepakshi Temple</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/61/b2/f0/61b2f0fd521eae1ce47a3118d15f9ac7.jpg"
+data-map="https://maps.google.com/?q=Jagannath Temple Puri"
+data-facts="One of Char Dham | Famous Rath Yatra | Massive temple kitchen"
+data-famous="Wooden idols | Mahaprasad | Puri beach nearby"
+data-about="Located in Odisha | Dedicated to Lord Jagannath | Major pilgrimage site">
+<img src="https://i.pinimg.com/1200x/61/b2/f0/61b2f0fd521eae1ce47a3118d15f9ac7.jpg">
+<div class="card-title">Jagannath Temple</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/30/79/5f/30795f03b764d13f56c263a4385cfc7d.jpg"
+data-map="https://maps.google.com/?q=Ramanathaswamy Temple Rameswaram"
+data-facts="One of Char Dham | Longest temple corridor | Connected to Ramayana"
+data-famous="22 holy wells | Dravidian architecture | Sacred sea bath"
+data-about="Located in Tamil Nadu | Dedicated to Lord Shiva | Pilgrimage island">
+<img src="https://i.pinimg.com/736x/30/79/5f/30795f03b764d13f56c263a4385cfc7d.jpg">
+<div class="card-title">Ramesvaram  Temple</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/a0/58/a3/a058a3d5f51e626cb1f5d9406049a295.jpg"
+data-map="https://maps.google.com/?q=Somnath Temple"
+data-facts="First Jyotirlinga of Lord Shiva | Destroyed & rebuilt many times | Located on Arabian Sea coast"
+data-famous="Chalukya style architecture | Triveni Sangam | Light & sound show"
+data-about="Located in Gujarat | One of the most sacred Shiva temples | Major pilgrimage site">
+<img src="https://i.pinimg.com/736x/a0/58/a3/a058a3d5f51e626cb1f5d9406049a295.jpg">
+<div class="card-title">Somnath  Temple</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/7f/a8/c0/7fa8c0e535627b0f22abca3f5d247dea.jpg"
+data-map="https://maps.google.com/?q=Baijnath Temple Himachal Pradesh"
+data-facts="Ancient Shiva temple | Built in 1204 AD | Nagara style architecture"
+data-famous="Stone carvings | Peaceful Himalayan location | Historical inscriptions"
+data-about="Located in Himachal Pradesh | Dedicated to Lord Vaidyanath (Shiva) | Popular spiritual destination">
+<img src="https://i.pinimg.com/1200x/7f/a8/c0/7fa8c0e535627b0f22abca3f5d247dea.jpg">
+<div class="card-title">Baijnath  Temple</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/8a/cc/87/8acc87b169c49810386e97ec389f1e6f.jpg"
+data-map="https://maps.google.com/?q=Yamunotri Temple"
+data-facts="Source of Yamuna river | Part of Char Dham Yatra | High altitude temple"
+data-famous="Hot water springs | Himalayan trekking | Surya Kund"
+data-about="Located in Uttarakhand | Dedicated to Goddess Yamuna | Open only during summer months">
+<img src="https://i.pinimg.com/736x/8a/cc/87/8acc87b169c49810386e97ec389f1e6f.jpg">
+<div class="card-title">Yamunotri Temple</div>
+</div>
+</div>
+
+<!-- 🏖 BEACHES -->
+<div class="section-heading">Beaches</div>
+<div class="card-slider">
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/af/b0/c4/afb0c432b0972ca245cdd20456cfca73.jpg"
+data-map="https://maps.google.com/?q=Baga Beach Goa"
+data-facts="Located in North Goa | Famous for nightlife | Water sports hub"
+data-famous="Tito’s Lane | Beach shacks | Parasailing & jet ski"
+data-about="One of the most popular beaches in Goa | Golden sand | Lively atmosphere">
+<img src="https://i.pinimg.com/736x/af/b0/c4/afb0c432b0972ca245cdd20456cfca73.jpg">
+<div class="card-title">Baga Beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/e4/55/0f/e4550f8b74f28686508fd081278a1bf1.jpg"
+data-map="https://maps.google.com/?q=Radhanagar Beach Andaman"
+data-facts="Located in Havelock Island | Asia’s best beach | White sand"
+data-famous="Turquoise water | Sunset views | Clean shoreline"
+data-about="Part of Andaman & Nicobar Islands | Surrounded by forest | Peaceful and scenic">
+<img src="https://i.pinimg.com/736x/e4/55/0f/e4550f8b74f28686508fd081278a1bf1.jpg">
+<div class="card-title">Randhanagar Beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/1f/cc/f1/1fccf111a972587d9c072f8381018c70.jpg"
+data-map="https://maps.google.com/?q=Kovalam Beach Kerala"
+data-facts="Located near Trivandrum | Crescent shaped coastline | Lighthouse beach"
+data-famous="Ayurvedic resorts | Surfing | Lighthouse view"
+data-about="One of Kerala’s most famous beaches | Calm waves | Perfect for relaxation">
+<img src="https://i.pinimg.com/1200x/1f/cc/f1/1fccf111a972587d9c072f8381018c70.jpg">
+<div class="card-title">Kovalam beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/59/08/0c/59080caf788b0ad3c671474023059202.jpg"
+data-map="https://maps.google.com/?q=RK Beach Visakhapatnam"
+data-facts="Located in Vizag | Popular city beach | Submarine museum nearby"
+data-famous="INS Kursura submarine | Beach road | Sunrise view"
+data-about="One of the most visited beaches in Andhra Pradesh | Clean and scenic | Family friendly">
+<img src="https://i.pinimg.com/1200x/59/08/0c/59080caf788b0ad3c671474023059202.jpg">
+<div class="card-title">RK beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/0e/c8/76/0ec876f5d89e576b861cdcf256f09348.jpg"
+data-map="https://maps.google.com/?q=Varkala Beach Kerala"
+data-facts="Only cliff beach in Kerala | Arabian Sea view | Spiritual destination"
+data-famous="Varkala cliff | Cafes | Paragliding"
+data-about="Located near Trivandrum | Peaceful and scenic | Famous for sunsets">
+<img src="https://i.pinimg.com/1200x/0e/c8/76/0ec876f5d89e576b861cdcf256f09348.jpg">
+<div class="card-title">Varkala beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/3e/0c/55/3e0c55e2999061e6e8531723a4d45881.jpg"
+data-map="https://maps.google.com/?q=Gokarna Beach Karnataka"
+data-facts="Located in Karnataka | Less crowded than Goa | Temple town"
+data-famous="Om Beach | Beach trekking | Sunset point"
+data-about="A peaceful coastal destination | Clean beaches | Mix of spirituality & nature">
+<img src="https://i.pinimg.com/736x/3e/0c/55/3e0c55e2999061e6e8531723a4d45881.jpg">
+<div class="card-title">Gokarna beach</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/a6/7f/1d/a67f1df7287e2c970738072e12b4a270.jpg"
+data-map="https://maps.google.com/?q=Puri Beach Odisha"
+data-facts="Located in Odisha | Near Jagannath Temple | Golden sand"
+data-famous="Sand art | Sunrise view | Beach festivals"
+data-about="One of the most sacred and popular beaches in India | Pilgrimage & tourism spot">
+<img src="https://i.pinimg.com/736x/a6/7f/1d/a67f1df7287e2c970738072e12b4a270.jpg">
+<div class="card-title">puri beach</div>
+</div>
+</div>
+
+</div>
+
+<!-- 🧗 ADVENTURE -->
+<div class="section-heading">Adventure Destinations</div>
+<div class="card-slider">
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/9c/fb/c2/9cfbc2a59469b193ca5c809d1a90bb37.jpg"
+data-map="https://maps.google.com/?q=Ladakh"
+data-facts="High altitude desert | Famous for bike trips | Cold climate"
+data-famous="Pangong Lake | Khardung La pass | Magnetic Hill"
+data-about="Located in northern India | Surrounded by Himalayas | Adventure paradise">
+<img src="https://i.pinimg.com/736x/9c/fb/c2/9cfbc2a59469b193ca5c809d1a90bb37.jpg">
+<div class="card-title">Ladakh</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/cb/71/49/cb714920561dc0c6f83f7ed703ff2eae.jpg"
+data-map="https://maps.google.com/?q=Rishikesh"
+data-facts="Adventure capital of India | Located on Ganga river | Yoga city"
+data-famous="River rafting | Bungee jumping | Laxman Jhula"
+data-about="Located in Uttarakhand | Gateway to Himalayas | Spiritual & adventure hub">
+<img src="https://i.pinimg.com/736x/cb/71/49/cb714920561dc0c6f83f7ed703ff2eae.jpg">
+<div class="card-title">Rishikesh</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/52/fc/9b/52fc9bf2580b99b66dbb2e1a5f6669fa.jpg"
+data-map="https://maps.google.com/?q=Jaisalmer"
+data-facts="Golden city of Rajasthan | Located in Thar desert | Sand dunes"
+data-famous="Desert safari | Camel ride | Jaisalmer fort"
+data-about="Known for desert adventures | Camping under stars | Cultural performances">
+<img src="https://i.pinimg.com/736x/52/fc/9b/52fc9bf2580b99b66dbb2e1a5f6669fa.jpg">
+<div class="card-title">Jaisalmer</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/3c/c8/51/3cc851d7197be4ca8d0fa46a899c32c6.jpg"
+data-map="https://maps.google.com/?q=Manali"
+data-facts="Hill station in Himachal | Snow activities | Popular honeymoon spot"
+data-famous="Solang Valley | Paragliding | Rohtang Pass"
+data-about="Perfect for adventure lovers | Surrounded by mountains | Cool climate">
+<img src="https://i.pinimg.com/736x/3c/c8/51/3cc851d7197be4ca8d0fa46a899c32c6.jpg">
+<div class="card-title">Manali</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/d7/8a/84/d78a84ac0c63cdc5cfa56fc7cf0d0b08.jpg"
+data-map="https://maps.google.com/?q=Araku Valley"
+data-facts="Located in Andhra Pradesh | Coffee plantations | Tribal culture"
+data-famous="Borra caves | Train journey | Chaparai waterfalls"
+data-about="A scenic hill station near Vizag | Cool weather | Nature & adventure mix">
+<img src="https://i.pinimg.com/736x/d7/8a/84/d78a84ac0c63cdc5cfa56fc7cf0d0b08.jpg">
+<div class="card-title">Araku Valley</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/4b/01/9a/4b019af37db2c59b7c7b71beec683db0.jpg"
+data-map="https://maps.google.com/?q=Bir Billing"
+data-facts="Paragliding capital of India | Located in Himachal | Landing at Billing"
+data-famous="Paragliding | Mountain views | Camping"
+data-about="One of the best paragliding sites in the world | Peaceful & scenic">
+<img src="https://i.pinimg.com/736x/4b/01/9a/4b019af37db2c59b7c7b71beec683db0.jpg">
+<div class="card-title">Bir Billing</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/e6/ff/a5/e6ffa57c89a17f5b21d86cb122e721ac.jpg"
+data-map="https://maps.google.com/?q=Andaman and Nicobar Islands"
+data-facts="Island destination | Crystal clear water | Marine adventure"
+data-famous="Scuba diving | Snorkeling | Radhanagar beach"
+data-about="Perfect for water sports | Coral reefs | Tropical paradise">
+<img src="https://i.pinimg.com/736x/e6/ff/a5/e6ffa57c89a17f5b21d86cb122e721ac.jpg">
+<div class="card-title">Andaman</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/dd/6e/8c/dd6e8c68f01637413eda585e6d992aa9.jpg"
+data-map="https://maps.google.com/?q=Cagayan Valley Philippines"
+data-facts="Located in Philippines | River systems | Mountain ranges"
+data-famous="Caving | Hiking | White water rafting"
+data-about="Known for natural landscapes | Adventure activities | Rich biodiversity">
+<img src="https://i.pinimg.com/1200x/dd/6e/8c/dd6e8c68f01637413eda585e6d992aa9.jpg">
+<div class="card-title">Cagayan valley</div>
+</div>
+
+
+</div>
+
+<!-- 🌆 MODERN CITIES -->
+<div class="section-heading">Modern Cities</div>
+<div class="card-slider">
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/4a/14/0b/4a140b9d9b5251ce28ca8d3fb724f9f6.jpg"
+data-map="https://maps.google.com/?q=Mumbai"
+data-facts="Financial capital of India | City that never sleeps | Coastal city"
+data-famous="Gateway of India | Marine Drive | Bollywood"
+data-about="Capital of Maharashtra | Fast-paced lifestyle | Blend of modern & heritage">
+
+<img src="https://i.pinimg.com/1200x/4a/14/0b/4a140b9d9b5251ce28ca8d3fb724f9f6.jpg">
+<div class="card-title">Mumbai</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/12/2b/21/122b210c6063d97874ff49bb88ae97f1.jpg"
+data-map="https://maps.google.com/?q=Bangalore"
+data-facts="Silicon Valley of India | Pleasant climate | IT hub"
+data-famous="Tech parks | Cubbon Park | Vibrant nightlife"
+data-about="Capital of Karnataka | Startup ecosystem | Garden city of India">
+<img src="https://i.pinimg.com/736x/12/2b/21/122b210c6063d97874ff49bb88ae97f1.jpg">
+<div class="card-title">Bangalore</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/cd/dc/a5/cddca59ba385fa0215aace5d858960be.jpg"
+data-map="https://maps.google.com/?q=New Delhi"
+data-facts="Capital of India | Rich history | Political center"
+data-famous="India Gate | Red Fort | Qutub Minar"
+data-about="Mix of old & new culture | Street food | Metro connectivity">
+<img src="https://i.pinimg.com/736x/cd/dc/a5/cddca59ba385fa0215aace5d858960be.jpg">
+<div class="card-title">Delhi</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/fb/28/72/fb2872254b7dcd25cc13db4891580aa0.jpg"
+data-map="https://maps.google.com/?q=Hyderabad"
+data-facts="City of pearls | Famous for biryani | IT corridor"
+data-famous="Charminar | Hitech city | Golconda fort"
+data-about="Capital of Telangana | Blend of tradition & technology | Food paradise">
+<img src="https://i.pinimg.com/1200x/fb/28/72/fb2872254b7dcd25cc13db4891580aa0.jpg">
+<div class="card-title">Hyderabad</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/a7/9b/d4/a79bd44e0064edb78daf9274e34bb588.jpg"
+data-map="https://maps.google.com/?q=Chennai"
+data-facts="Cultural capital of South India | Coastal city | Automobile hub"
+data-famous="Marina Beach | Kapaleeshwarar temple | Classical music"
+data-about="Capital of Tamil Nadu | Rich traditions | Modern infrastructure">
+<img src="https://i.pinimg.com/736x/a7/9b/d4/a79bd44e0064edb78daf9274e34bb588.jpg">
+<div class="card-title">Chennai</div>
+</div>
+
+<div class="place-card"onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/e2/23/bf/e223bfafa2725bd1434f89e75536478e.jpg"
+data-map="https://maps.google.com/?q=Kolkata"
+data-facts="City of joy | Colonial architecture | Cultural hub"
+data-famous="Howrah Bridge | Victoria Memorial | Durga Puja"
+data-about="Capital of West Bengal | Artistic heritage | Historic charm with metro life">
+<img src="https://i.pinimg.com/1200x/e2/23/bf/e223bfafa2725bd1434f89e75536478e.jpg">
+<div class="card-title">Kolkata</div>
+</div>
+
+<div class="place-card"onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/39/8d/e3/398de3e5672813223304e6a57a5a2d4e.jpg"
+data-map="https://maps.google.com/?q=Kolkata"
+data-facts="City of joy | Colonial architecture | Cultural hub"
+data-famous="Howrah Bridge | Victoria Memorial | Durga Puja"
+data-about="Capital of West Bengal | Artistic heritage | Historic charm with metro life">
+<img src="https://i.pinimg.com/736x/39/8d/e3/398de3e5672813223304e6a57a5a2d4e.jpg">
+<div class="card-title">Ahmedabad</div>
+</div>
+
+
+</div>
+
+<!-- 🎉 FESTIVALS -->
+<div class="section-heading">Festival Destinations</div>
+<div class="card-slider">
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/b9/c4/1d/b9c41d9a85b5197808647f25b17a0c80.jpg"
+data-map="https://maps.google.com/?q=Pushkar Rajasthan"
+data-facts="Holy Pushkar lake | Only Brahma temple | Desert town"
+data-famous="Pushkar Camel Fair | Cultural events | Handicraft market"
+data-about="Rajasthan | Pushkar Camel Fair is most celebrated because it is the world’s largest camel trading fair with folk performances and rituals">
+<img src="https://i.pinimg.com/736x/b9/c4/1d/b9c41d9a85b5197808647f25b17a0c80.jpg">
+<div class="card-title">Pushkar</div>
+</div>
+
+<div class="place-card"onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/66/ae/3e/66ae3ee1e91961f6d61c1dda755d46de.jpg"
+data-map="https://maps.google.com/?q=Jaipur"
+data-facts="Pink city | Royal heritage | UNESCO sites"
+data-famous="Elephant Festival | Teej festival | Kite festival"
+data-about="Rajasthan | Teej is most celebrated because it welcomes monsoon with royal processions, traditional dance and decorated idols">
+<img src="https://i.pinimg.com/1200x/66/ae/3e/66ae3ee1e91961f6d61c1dda755d46de.jpg">
+<div class="card-title">Jaipur</div>
+</div>
+
+<div class="place-card"onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/5b/a3/b0/5ba3b0c48122c4216a23f05a257a4bba.jpg"
+data-map="https://maps.google.com/?q=Kerala"
+data-facts="God’s own country | Backwaters | Lush greenery"
+data-famous="Onam | Boat race | Kathakali performances"
+data-about="Kerala | Onam is most celebrated because it marks the homecoming of King Mahabali and showcases grand feasts and snake boat races">
+<img src="https://i.pinimg.com/736x/5b/a3/b0/5ba3b0c48122c4216a23f05a257a4bba.jpg">
+<div class="card-title">Kerala</div>
+</div>
+
+<div class="place-card"onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/85/50/24/8550249e1d84555a18eb6b8d98d0d62a.jpg"
+data-map="https://maps.google.com/?q=Mathura"
+data-facts="Birthplace of Lord Krishna | Sacred ghats | Temples"
+data-famous="Holi | Janmashtami | Lathmar Holi"
+data-about="Uttar Pradesh | Holi is most celebrated because it is played in Krishna’s birthplace with colors, flowers and traditional rituals">
+
+<img src="https://i.pinimg.com/736x/85/50/24/8550249e1d84555a18eb6b8d98d0d62a.jpg">
+<div class="card-title">Mathura</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/1200x/01/ee/c9/01eec937a2acdc8286d4ba88d8ebf9fe.jpg"
+data-map="https://maps.google.com/?q=Ahmedabad"
+data-facts="Heritage city | Sabarmati riverfront | Textile hub"
+data-famous="Uttarayan kite festival | Navratri | Street food"
+data-about="Gujarat | Navratri is most celebrated because of the world’s longest dance festival with Garba and Dandiya nights">
+<img src="https://i.pinimg.com/1200x/01/ee/c9/01eec937a2acdc8286d4ba88d8ebf9fe.jpg">
+<div class="card-title">Ahmedabad</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/da/89/66/da89666e2842a009d908e7911e260365.jpg"
+data-map="https://maps.google.com/?q=Goa"
+data-facts="Beach paradise | Portuguese culture | Nightlife"
+data-famous="Goa Carnival | New Year | Sunburn festival"
+data-about="Goa | Goa Carnival is most celebrated because of colorful parades, music, dance and Portuguese traditions">
+<img src="https://i.pinimg.com/736x/da/89/66/da89666e2842a009d908e7911e260365.jpg">
+<div class="card-title">Goa</div>
+</div>
+
+<div class="place-card"
+onclick="showDetails(this)"
+data-img="https://i.pinimg.com/736x/c5/f0/6a/c5f06a8382b14d2aa162ddee18073bb1.jpg"
+data-map="https://maps.google.com/?q=Andhra Pradesh"
+data-facts="Rich culture | Famous temples | Kuchipudi dance"
+data-famous="Ugadi | Tirupati Brahmotsavam | Sankranti"
+data-about="Andhra Pradesh | Sankranti is most celebrated because of harvest celebrations, rangoli, kites and traditional village culture">
+
+<img src="https://i.pinimg.com/736x/c5/f0/6a/c5f06a8382b14d2aa162ddee18073bb1.jpg">
+<div class="card-title">Andhra pradesh</div>
+</div>
+</div>
+
+<!-- ✅ BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!--AOS-->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<!-- ⭐ SCRIPT -->
+<script>
+
+AOS.init();
+
+let activeDetails = null;
+
+function searchPlaces() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".place-card");
+
+    // ✅ if input empty → show all cards again
+    if (input === "") {
+        cards.forEach(card => {
+            card.style.display = "block";
+        });
+
+        if (activeDetails) {
+            activeDetails.remove();
+            activeDetails = null;
+        }
+
+        return;
+    }
+
+    let found = false;
+
+    cards.forEach(card => {
+
+        let title = card.querySelector(".card-title").innerText.toLowerCase();
+
+        if (title.includes(input) && !found) {
+
+            card.style.display = "block";
+
+            card.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            showDetails(card);
+
+            found = true;
+
+        } else {
+            card.style.display = "block";   // ✅ keep all cards visible
+        }
+
+    });
+
+    if (!found) {
+        alert("Place not found");
+    }
+}
+
+
+function showDetails(card) {
+
+    // close same card
+    if (activeDetails && activeDetails.previousElementSibling === card) {
+        activeDetails.remove();
+        activeDetails = null;
+        return;
+    }
+
+    // remove previous details
+    if (activeDetails) {
+        activeDetails.remove();
+    }
+
+    let details = document.createElement("div");
+    details.className = "details-section";
+
+    details.innerHTML = `
+    <div class="details-container">
+
+        <div class="details-img" data-aos="fade-right">
+            <img src="${card.dataset.img}">
+        </div>
+
+        <div class="details-content" data-aos="fade-left">
+
+            <h2>${card.querySelector(".card-title").innerText}</h2>
+
+            <a href="${card.dataset.map}" target="_blank" class="map-btn">
+                <i class="fa-solid fa-location-dot"></i> Visit on Maps
+            </a>
+
+            <p><b>📌 Facts:</b> ${card.dataset.facts.replaceAll("|"," ")}</p>
+            <p><b>⭐ Why Famous:</b> ${card.dataset.famous.replaceAll("|"," ")}</p>
+            <p><b>🧭 About:</b> ${card.dataset.about.replaceAll("|"," ")}</p>
+
+        </div>
+    </div>
+    `;
+
+    card.parentNode.insertBefore(details, card.nextSibling);
+
+    AOS.refresh();
+
+    activeDetails = details;
+}
+
+</script>

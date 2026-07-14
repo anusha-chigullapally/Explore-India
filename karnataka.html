@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karnataka Tourism — One State, Many Worlds</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-purple:#3a1052;
+    --royal-purple:#5e2074;
+    --plum:#8c3a8c;
+    --gold:#e8b84b;
+    --sand:#f5ede0;
+    --ink:#1c0e26;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#3a1052,#5e2074,#8c3a8c,#c2618f);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(24,7,33,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(24,7,33,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(20,5,25,0.55), rgba(20,5,25,0.55)),url("karnataka.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--plum);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(232,184,75,0.6);
+    background:#742f74;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#f3e9f7,#e0c3ea 40%,#c98fd6);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-purple);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#4a1f5c;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(24,7,33,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#2c0c3d,#6b2a6e);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(24,7,33,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">KARNATAKA</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Karnataka Tourism</p>
+<h1>One State, Many Worlds</h1>
+<p class="tagline">Ancient ruins, misty coffee hills, royal palaces, and a coastline touched by the Arabian Sea.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Karnataka</h2>
+<p class="subtitle">Where Deccan plateaus, Western Ghats, and ancient empires meet</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Karnataka lies in south-western India, stretching from the Arabian Sea coast across the Western Ghats to the Deccan plateau.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>October to February is the best time to visit Karnataka, with pleasant weather across the coast, hills, and plains alike.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for royal palaces, ancient temple ruins, coffee plantations, wildlife reserves, waterfalls, and a laid-back coastline.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/1200x/cb/57/12/cb57128755918b73a96a432ce81976d1.jpg" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">Karnataka on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different worlds</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('mysore')">
+<span class="tag">Royal City</span>
+<img src="https://i.pinimg.com/1200x/ea/14/52/ea1452bed41f8a557d1f05279ccd7eee.jpg">
+<div class="name">Mysore</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('hampi')">
+<span class="tag">Ancient Ruins</span>
+<img src="https://i.pinimg.com/736x/27/72/58/2772584e328628c59dc4dca1aaf946b4.jpg">
+<div class="name">Hampi</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('coorg')">
+<span class="tag">Coffee Hills</span>
+<img src="https://i.pinimg.com/736x/ac/fc/33/acfc33a8b74cb20561f0fd60890db2a8.jpg">
+<div class="name">Coorg</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('gokarna')">
+<span class="tag">Beach Town</span>
+<img src="https://i.pinimg.com/736x/90/00/8c/90008c7b2e947635fe9250e49dbf4503.jpg">
+<div class="name">Gokarna</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('bengaluru')">
+<span class="tag">Garden City</span>
+<img src="https://i.pinimg.com/1200x/a4/80/3d/a4803d78926e2cd259052c2d9ddb9b22.jpg">
+<div class="name">Bengaluru</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('chikmagalur')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/736x/11/c6/00/11c6004174722c7181fbe72e1a31364b.jpg">
+<div class="name">Chikmagalur</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('badami')">
+<span class="tag">Cave Temples</span>
+<img src="https://i.pinimg.com/736x/77/33/c5/7733c56d8a366142b85473c0b0d9d6a9.jpg">
+<div class="name">Badami</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('jogfalls')">
+<span class="tag">Waterfall</span>
+<img src="https://i.pinimg.com/736x/63/87/2c/63872ce3ca1fbe8574de64a799df0b18.jpg">
+<div class="name">Jog Falls</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Heritage Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/77/35/54/7735541a6d892e21288bb1fffffa93a2.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Mysore Palace</h5>
+<p>Illuminated splendour every evening.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/4d/b8/2a/4db82a9995fdbe4df809a8921a780344.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Hampi Ruins</h5>
+<p>Boulders and temples of Vijayanagara.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/bd/65/44/bd65444069ff45cb3721283ea3dbd46e.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Coorg</h5>
+<p>Mist over endless coffee estates.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/ae/f4/25/aef42592a15d6d7f50a6e3d6b47856d1.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Jog Falls</h5>
+<p>India's tallest untiered waterfall.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🪭 Karnataka Tourism &middot; Explore One State, Many Worlds &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+mysore:{
+title:"Mysore",
+location:"Mysore, also called Mysuru, is located in southern Karnataka, roughly 145 km from Bengaluru, and was the seat of the Wadiyar dynasty.",
+bestTime:"October to February is the best time to visit Mysore, especially around Dussehra when the city celebrates its grandest festival.",
+highlights:"Mysore Palace, Chamundi Hills, Brindavan Gardens, Mysore Zoo, sandalwood and silk shopping, and the Dussehra festival.",
+about:"Mysore is a graceful royal city known for its opulent Indo-Saracenic palace, which lights up with nearly a hundred thousand bulbs on Sundays and holidays. It remains one of South India's most culturally rich cities.",
+images:[
+"https://i.pinimg.com/1200x/58/4b/1b/584b1b70f0390295041196841f2f5ac5.jpg",
+"https://i.pinimg.com/736x/25/80/75/2580753a39ba847a2421fc72650508e4.jpg",
+"https://i.pinimg.com/736x/7d/28/f0/7d28f04af9cee2d2815bc7056a60fb6b.jpg"
+],
+mapQuery:"Mysore Palace, Mysuru, Karnataka, India",
+things:"Tour the illuminated Mysore Palace, climb Chamundi Hills to the temple at the summit, and stroll the musical fountains of Brindavan Gardens at dusk.",
+reach:"Mysore Airport has limited flights; Mysuru Junction railway station connects well to Bengaluru, roughly a 3-hour drive or train ride away.",
+food:"Try the original Mysore masala dosa and Mysore pak, a rich ghee-based sweet that originated in the city's palace kitchens.",
+extraImages:[
+"https://i.pinimg.com/1200x/58/4b/1b/584b1b70f0390295041196841f2f5ac5.jpg",
+"https://i.pinimg.com/736x/25/80/75/2580753a39ba847a2421fc72650508e4.jpg",
+"https://i.pinimg.com/736x/7d/28/f0/7d28f04af9cee2d2815bc7056a60fb6b.jpg"
+]
+},
+
+hampi:{
+title:"Hampi",
+location:"Hampi sits on the banks of the Tungabhadra River in central Karnataka, amid the ruins of the once-mighty Vijayanagara Empire.",
+bestTime:"October to February is best for visiting Hampi, avoiding the intense summer heat while exploring the open ruins on foot.",
+highlights:"Virupaksha Temple, Vittala Temple's stone chariot, Hampi Bazaar, boulder-strewn landscape, and coracle rides on the Tungabhadra.",
+about:"Hampi is a UNESCO World Heritage Site scattered with the ruins of the 14th-century Vijayanagara Empire, one of the largest in Indian history. Its temples and boulder-strewn terrain make it feel like an open-air museum.",
+images:[
+"https://i.pinimg.com/736x/a2/ea/78/a2ea78d80f141a024cf5ee525f93a171.jpg",
+"https://i.pinimg.com/736x/1a/9e/f0/1a9ef076a3ae25fda261dfb7b9db84de.jpg",
+"https://i.pinimg.com/1200x/d6/3c/61/d63c6167b3b2cc14618bfc5ad7073bea.jpg"
+],
+mapQuery:"Hampi, Karnataka, India",
+things:"Explore the ancient stone chariot at Vittala Temple, climb Matanga Hill for sunrise views over the ruins, and take a round coracle boat ride across the Tungabhadra River.",
+reach:"Nearest airport is Hubli (around 165 km); Hospet Junction railway station is just 13 km away and well connected to Bengaluru and Hyderabad.",
+food:"Try simple South Indian thalis and local millet dishes at the small eateries around Hampi Bazaar.",
+extraImages:[
+"https://i.pinimg.com/736x/a2/ea/78/a2ea78d80f141a024cf5ee525f93a171.jpg",
+"https://i.pinimg.com/736x/1a/9e/f0/1a9ef076a3ae25fda261dfb7b9db84de.jpg",
+"https://i.pinimg.com/1200x/d6/3c/61/d63c6167b3b2cc14618bfc5ad7073bea.jpg"
+]
+},
+
+coorg:{
+title:"Coorg",
+location:"Coorg, officially Kodagu, is a hilly district in the Western Ghats of southern Karnataka, famed for its coffee plantations.",
+bestTime:"October to March is ideal for visiting Coorg, when the monsoon has passed and the misty hills are cool and green.",
+highlights:"Coffee and spice plantations, Abbey Falls, Raja's Seat viewpoint, Dubare Elephant Camp, Namdroling Buddhist Monastery, and trekking.",
+about:"Coorg is often called the Scotland of India for its rolling misty hills, coffee estates, and cool climate. It's a favourite for plantation stays, waterfall visits, and gentle treks through the Western Ghats.",
+images:[
+"https://i.pinimg.com/736x/95/09/02/950902525758aac87f0abd3a866ebf83.jpg",
+"https://i.pinimg.com/1200x/15/41/e1/1541e1428f8664130ba4d74c730a4750.jpg",
+"https://i.pinimg.com/1200x/6c/c5/1a/6cc51aa51a24b55af208ce0024d423e6.jpg",
+"https://i.pinimg.com/736x/79/8d/09/798d09115b5a6a5b1f9e420dbb208b41.jpg",
+],
+mapQuery:"Coorg, Karnataka, India",
+things:"Walk through fragrant coffee and spice plantations, visit Abbey Falls after the monsoon, and spend time with elephants at Dubare Elephant Camp.",
+reach:"Nearest airport is Mangalore (around 135 km) and nearest railway station is Mysuru, roughly 120 km away, with regular buses onward.",
+food:"Try Coorg-style pandi curry, a spicy pork dish unique to the region, along with fresh estate-grown coffee.",
+extraImages:[
+"https://i.pinimg.com/1200x/c8/af/d7/c8afd7691d6ae21b811bc3dbba69aed4.jpg",
+"https://i.pinimg.com/736x/95/09/02/950902525758aac87f0abd3a866ebf83.jpg",
+"https://i.pinimg.com/1200x/15/41/e1/1541e1428f8664130ba4d74c730a4750.jpg"
+]
+},
+
+gokarna:{
+title:"Gokarna",
+location:"Gokarna is a temple town on the Karnataka coast, north of Goa, known for its combination of pilgrimage sites and quiet beaches.",
+bestTime:"October to March is best for visiting Gokarna, with calm seas ideal for beach hopping and swimming.",
+highlights:"Om Beach, Kudle Beach, Mahabaleshwar Temple, coastal trekking trails, and a laid-back backpacker scene.",
+about:"Gokarna offers a quieter, more spiritual alternative to Goa's beaches, combining an important Shiva temple with a string of secluded coves reachable by short coastal hikes.",
+images:[
+"https://i.pinimg.com/736x/90/00/8c/90008c7b2e947635fe9250e49dbf4503.jpg",
+"https://i.pinimg.com/736x/5b/cd/f2/5bcdf2876550f5a8c3d67890adc4352f.jpg",
+"https://i.pinimg.com/736x/79/6e/73/796e7337b69c6fdc834aef926f47f9c3.jpg"
+],
+mapQuery:"Gokarna, Karnataka, India",
+things:"Trek the coastal trail connecting Om Beach, Half Moon, and Paradise Beach, visit the ancient Mahabaleshwar Temple, and relax at a beachside shack.",
+reach:"Nearest airport is Hubli (around 140 km); Gokarna Road railway station is about 8 km from town, with regular trains from Goa and Mangalore.",
+food:"Try fresh seafood thalis and coconut-based curries at the beach shacks lining Om Beach and Kudle Beach.",
+extraImages:[
+"https://i.pinimg.com/736x/90/00/8c/90008c7b2e947635fe9250e49dbf4503.jpg",
+"https://i.pinimg.com/736x/5b/cd/f2/5bcdf2876550f5a8c3d67890adc4352f.jpg",
+"https://i.pinimg.com/736x/79/6e/73/796e7337b69c6fdc834aef926f47f9c3.jpg"
+]
+},
+
+bengaluru:{
+title:"Bengaluru",
+location:"Bengaluru, Karnataka's capital, sits on the Deccan plateau in the south of the state and is known as India's Garden City and tech hub.",
+bestTime:"October to February is the most pleasant time to visit Bengaluru, thanks to its naturally mild year-round climate.",
+highlights:"Lalbagh Botanical Garden, Bangalore Palace, Cubbon Park, Vidhana Soudha, craft breweries, and a thriving food scene.",
+about:"Bengaluru blends colonial-era gardens and palaces with a modern, fast-paced tech-city energy. It's known for its parks, pleasant weather, and one of India's most diverse restaurant and nightlife scenes.",
+images:[
+"https://i.pinimg.com/1200x/5d/31/9e/5d319ef94687586c3fc6a342cf9ef505.jpg",
+"https://i.pinimg.com/736x/ee/52/27/ee52270e2f79399739f12a00b47d05b0.jpg",
+"https://i.pinimg.com/736x/20/76/a1/2076a1acbd66512768e26ac4f154a5c0.jpg"
+],
+mapQuery:"Bengaluru, Karnataka, India",
+things:"Wander the glasshouse and lakes of Lalbagh Botanical Garden, tour the Tudor-style Bangalore Palace, and enjoy the craft brewery scene around Indiranagar and Koramangala.",
+reach:"Kempegowda International Airport and multiple railway stations connect Bengaluru to every major Indian city, making it Karnataka's main gateway.",
+food:"Try authentic Bangalore-style masala dosa and filter coffee at an old-school Udupi restaurant, or explore its famous craft beer scene.",
+extraImages:[
+"https://i.pinimg.com/1200x/5d/31/9e/5d319ef94687586c3fc6a342cf9ef505.jpg",
+"https://i.pinimg.com/736x/ee/52/27/ee52270e2f79399739f12a00b47d05b0.jpg",
+"https://i.pinimg.com/736x/20/76/a1/2076a1acbd66512768e26ac4f154a5c0.jpg"
+]
+},
+
+chikmagalur:{
+title:"Chikmagalur",
+location:"Chikmagalur is a hill town in the Western Ghats of central Karnataka, credited as the birthplace of coffee cultivation in India.",
+bestTime:"October to May is a good time to visit Chikmagalur, with October to February being coolest for trekking.",
+highlights:"Mullayanagiri Peak, coffee estates, Baba Budangiri hills, Hebbe Falls, and misty valley viewpoints.",
+about:"Chikmagalur is where coffee first arrived in India centuries ago, and its rolling estates still perfume the hills today. It's a favourite for trekking Karnataka's highest peak and unwinding at plantation homestays.",
+images:[
+"https://i.pinimg.com/1200x/26/7f/7c/267f7cb647a383933f7c2e2210624ec8.jpg",
+"https://i.pinimg.com/1200x/8a/e1/f2/8ae1f2b85a0196f1fa3bff95fa2100dd.jpg",
+"https://i.pinimg.com/1200x/bf/97/7b/bf977bcd2321de80bbaf9ec14eab56a3.jpg"
+],
+mapQuery:"Chikmagalur, Karnataka, India",
+things:"Trek to the summit of Mullayanagiri, Karnataka's highest peak, tour a working coffee estate, and visit the cascading Hebbe Falls deep in the forest.",
+reach:"Nearest airport is Mangalore (around 140 km) and nearest railway station is Kadur, roughly 40 km away.",
+food:"Fresh estate-brewed filter coffee is the highlight here, alongside traditional Malnad-style rice dishes.",
+extraImages:[
+"https://i.pinimg.com/1200x/26/7f/7c/267f7cb647a383933f7c2e2210624ec8.jpg",
+"https://i.pinimg.com/1200x/bf/97/7b/bf977bcd2321de80bbaf9ec14eab56a3.jpg",
+"https://i.pinimg.com/1200x/8a/e1/f2/8ae1f2b85a0196f1fa3bff95fa2100dd.jpg"
+]
+},
+
+badami:{
+title:"Badami",
+location:"Badami is a small town in northern Karnataka, once the capital of the Chalukya dynasty, known for its rock-cut cave temples.",
+bestTime:"October to February is best for visiting Badami, with cooler temperatures for exploring the sandstone caves and cliffs.",
+highlights:"Badami Cave Temples, Agastya Lake, Bhutanatha Temples, and nearby Aihole and Pattadakal heritage sites.",
+about:"Badami is carved into a red sandstone cliff, home to four 6th-century cave temples dedicated to Hindu and Jain deities. It sits alongside a peaceful lake ringed with more ancient temples.",
+images:[
+"https://i.pinimg.com/1200x/de/ce/5e/dece5e4d044a8dacc307f48986beb744.jpg",
+"https://i.pinimg.com/736x/31/a5/e0/31a5e039519b8492d3d3c1f6ef8b321a.jpg",
+"https://i.pinimg.com/736x/15/3e/4f/153e4f110af04b03fb75eef5ec98e4ce.jpg"
+],
+mapQuery:"Badami Cave Temples, Karnataka, India",
+things:"Climb through the four rock-cut cave temples, walk around Agastya Lake to the Bhutanatha Temples, and take a day trip to nearby Pattadakal's UNESCO monuments.",
+reach:"Nearest airport is Hubli (around 105 km) and Badami has its own railway station connected via Hospet and Bijapur.",
+food:"Try North Karnataka staples like jolada rotti (jowar flatbread) served with spicy eggplant curry.",
+extraImages:[
+"https://i.pinimg.com/1200x/de/ce/5e/dece5e4d044a8dacc307f48986beb744.jpg",
+"https://i.pinimg.com/736x/31/a5/e0/31a5e039519b8492d3d3c1f6ef8b321a.jpg",
+"https://i.pinimg.com/736x/15/3e/4f/153e4f110af04b03fb75eef5ec98e4ce.jpg"
+]
+},
+
+jogfalls:{
+title:"Jog Falls",
+location:"Jog Falls is located on the Sharavathi River in the Western Ghats of Shimoga district, central Karnataka.",
+bestTime:"July to September, right after the monsoon, is when Jog Falls is at its most powerful and dramatic.",
+highlights:"India's second-highest untiered waterfall, viewpoints at both the top and base, and surrounding forested trails.",
+about:"Jog Falls plunges nearly 253 meters in a single untiered drop, making it one of India's most dramatic waterfalls, especially thunderous during and just after monsoon season.",
+images:[
+"https://i.pinimg.com/736x/88/34/ca/8834ca86bb8d8f97223387a13b279367.jpg",
+"https://i.pinimg.com/736x/7e/3b/b4/7e3bb48589c78ae84a0cd88df6d92126.jpg",
+"https://i.pinimg.com/736x/00/6d/b0/006db02236d858468a6fb66b495a8a26.jpg"
+],
+mapQuery:"Jog Falls, Karnataka, India",
+things:"View the falls from the main viewpoint, take the steep staircase down to the base for a closer look, and explore the surrounding Western Ghats forest trails.",
+reach:"Nearest airport is Mangalore (around 130 km) and nearest railway station is Talaguppa, just 15 km away.",
+food:"Simple local eateries near the viewpoint serve South Indian snacks and filter coffee.",
+extraImages:[
+"https://i.pinimg.com/736x/88/34/ca/8834ca86bb8d8f97223387a13b279367.jpg",
+"https://i.pinimg.com/736x/7e/3b/b4/7e3bb48589c78ae84a0cd88df6d92126.jpg",
+"https://i.pinimg.com/736x/00/6d/b0/006db02236d858468a6fb66b495a8a26.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

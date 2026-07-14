@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Tourism — Land of Kings</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-maroon:#4a0e0e;
+    --royal-red:#7a1f1f;
+    --rust:#b5502e;
+    --gold:#e8b84b;
+    --sand:#f6ecd9;
+    --ink:#241008;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#4a0e0e,#7a1f1f,#a8461f,#d98c3f);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(30,7,7,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(30,7,7,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(20,5,5,0.55), rgba(20,5,5,0.55)),url("https://i.pinimg.com/736x/66/9c/d8/669cd80e06e04c59f25c1554467d1905.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--rust);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(232,184,75,0.6);
+    background:#c26a30;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#fbeedb,#f3d9ab 40%,#e8b563);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--deep-maroon);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#5a2a10;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(30,7,7,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#3d0c0c,#7a2812);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(30,7,7,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">RAJASTHAN</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">Rajasthan Tourism</p>
+<h1>Land of Kings</h1>
+<p class="tagline">Golden deserts, towering forts, and palaces that still whisper stories of maharajas.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About Rajasthan</h2>
+<p class="subtitle">India's largest state, painted in gold sand and royal red sandstone</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>Rajasthan lies in north-western India, bordering Pakistan, and is home to the Thar Desert and the Aravalli hills.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>October to March is the best time to explore Rajasthan, when desert days are warm and nights are pleasantly cool.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for majestic forts, opulent palaces, camel safaris, vibrant bazaars, folk music, and desert festivals.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/1200x/48/f5/5b/48f55ba155cc5aeae76947c9fe11bc0e.jpg" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">Rajasthan on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight shades of royalty</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('jaipur')">
+<span class="tag">Pink City</span>
+<img src="https://i.pinimg.com/736x/29/82/32/2982328abd5c780ade1c20d4aa23c175.jpg">
+<div class="name">Jaipur</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('udaipur')">
+<span class="tag">City of Lakes</span>
+<img src="https://i.pinimg.com/736x/1f/2c/61/1f2c61d3b4af1b92b6f00ffd96dbf232.jpg">
+<div class="name">Udaipur</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('jodhpur')">
+<span class="tag">Blue City</span>
+<img src="https://i.pinimg.com/736x/d7/3e/ba/d73eba398e11a2fadb2567d3a9fb42f4.jpg">
+<div class="name">Jodhpur</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('jaisalmer')">
+<span class="tag">Golden City</span>
+<img src="https://i.pinimg.com/736x/31/7f/ed/317fede02c5cc44c57c47bb6586ca4ad.jpg">
+<div class="name">Jaisalmer</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('pushkar')">
+<span class="tag">Sacred Town</span>
+<img src="https://i.pinimg.com/736x/c6/50/bf/c650bf24d214ca5e3bcb6c893ef2c105.jpg">
+<div class="name">Pushkar</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('mountabu')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/736x/7a/a7/a2/7aa7a2a600fc9adea89ebed57885200c.jpg">
+<div class="name">Mount Abu</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('bikaner')">
+<span class="tag">Desert Fort</span>
+<img src="https://i.pinimg.com/1200x/82/10/6b/82106b83847e966e6416fafca37c1967.jpg">
+<div class="name">Bikaner</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('chittorgarh')">
+<span class="tag">Heritage Fort</span>
+<img src="https://i.pinimg.com/736x/f6/c3/48/f6c348e16ba2c37c641539b11f41fae4.jpg">
+<div class="name">Chittorgarh</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Royal Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/736x/86/ed/3e/86ed3e64fa407c4d2d6bdfcb5b10f49d.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Hawa Mahal</h5>
+<p>The iconic Palace of Winds in Jaipur.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/93/a7/41/93a74144b9c627bb8fde91a2b69a1a39.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Lake Pichola</h5>
+<p>Serene waters framed by palaces.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/b1/3f/8c/b13f8c150704dace1c7cd20ca80e9096.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Thar Desert</h5>
+<p>Golden dunes near Jaisalmer.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/f6/7c/37/f67c37b647212537aa8d270ad1e86452.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Mehrangarh Fort</h5>
+<p>Towering above the Blue City.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🏰 Rajasthan Tourism &middot; Explore the Land of Kings &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+jaipur:{
+title:"Jaipur",
+location:"Jaipur is the capital of Rajasthan, known as the Pink City for the terracotta-pink hue of its old town buildings, built in 1727 by Maharaja Sawai Jai Singh II.",
+bestTime:"The best time to visit Jaipur is from October to March when the desert heat gives way to cool, pleasant days ideal for sightseeing.",
+highlights:"Hawa Mahal, Amber Fort, City Palace, Jantar Mantar, Nahargarh Fort, bustling bazaars, and traditional Rajasthani cuisine.",
+about:"Jaipur is a meticulously planned 18th-century city famed for its rose-hued architecture, majestic forts, and royal history. It blends grand palaces with lively markets selling gems, textiles, and handicrafts.",
+images:[
+"https://i.pinimg.com/236x/a6/4b/e0/a64be03223a5b58d6f2234f5788139a5.jpg",
+"https://i.pinimg.com/736x/7c/56/4d/7c564d2ca3a4a08b97c292a9e8d9f493.jpg",
+"https://i.pinimg.com/736x/2a/46/18/2a4618853baab0579b078af8041c4234.jpg"
+],
+mapQuery:"Jaipur, Rajasthan, India",
+things:"Climb up to Amber Fort on the ridge, admire the honeycomb facade of Hawa Mahal at sunrise, wander the City Palace museum, and haggle for jewellery in Johari Bazaar.",
+reach:"Jaipur International Airport and Jaipur Junction railway station connect the city to major Indian cities, with the Delhi-Jaipur highway making road trips easy too.",
+food:"Try dal baati churma, a hearty baked wheat dish served with lentils and sweetened crumble, along with spicy pyaaz kachori from street stalls.",
+extraImages:[
+"https://i.pinimg.com/736x/2a/46/18/2a4618853baab0579b078af8041c4234.jpg",
+"https://i.pinimg.com/736x/7c/2d/d7/7c2dd752e446e420ff7d29ca90e3d8d0.jpg",
+"https://i.pinimg.com/1200x/57/71/e3/5771e3cf69dca197c169f16cf5579fb8.jpg"
+]
+},
+
+udaipur:{
+title:"Udaipur",
+location:"Udaipur sits in the Girwa Valley of the Aravalli Range in southern Rajasthan, wrapped around Lake Pichola and known as the City of Lakes.",
+bestTime:"September to March is ideal for visiting Udaipur, when the lakes are full and temperatures stay comfortable for boat rides and palace tours.",
+highlights:"Lake Pichola, City Palace, Jag Mandir, Saheliyon Ki Bari gardens, Lake Pichola boat rides, and lakeside havelis turned into cafes.",
+about:"Udaipur is Rajasthan's most romantic city, built around a string of shimmering lakes and framed by hills. Its white marble palaces and floating gardens have made it a favourite backdrop for royalty and films alike.",
+images:[
+"https://i.pinimg.com/1200x/93/a7/41/93a74144b9c627bb8fde91a2b69a1a39.jpg",
+"https://i.pinimg.com/736x/e2/1b/20/e21b20087363139e352e42eba66bf989.jpg"
+],
+mapQuery:"Udaipur, Rajasthan, India",
+things:"Take a sunset boat ride on Lake Pichola, explore the sprawling City Palace complex, and stroll through the fountains of Saheliyon Ki Bari.",
+reach:"Maharana Pratap Airport and Udaipur City railway station both connect Udaipur to major cities, with well-maintained highways from Jaipur and Ahmedabad.",
+food:"Sample Mewari thali with gatte ki sabzi and ker sangri, uniquely desert-region dishes made from wild beans and berries.",
+extraImages:[
+"https://i.pinimg.com/736x/97/34/86/973486b3576da29efe26f29c393ade59.jpg",
+"https://i.pinimg.com/736x/5b/44/d7/5b44d70b47483819f6603a5b120d1c59.jpg",
+"https://i.pinimg.com/736x/03/47/75/034775625edd1b4a425943351ef696c5.jpg"
+]
+},
+
+jodhpur:{
+title:"Jodhpur",
+location:"Jodhpur is located on the edge of the Thar Desert in western Rajasthan, dominated by the massive Mehrangarh Fort and known for its blue-painted old town.",
+bestTime:"October to March offers the most comfortable weather in Jodhpur, avoiding the intense desert summer heat.",
+highlights:"Mehrangarh Fort, Jaswant Thada, the Blue City old town, Umaid Bhawan Palace, Clock Tower market, and desert safaris.",
+about:"Jodhpur is nicknamed the Blue City for the indigo-washed houses clustered beneath its clifftop fort. Mehrangarh, one of India's largest forts, offers sweeping views over the maze-like old town below.",
+images:[
+"https://i.pinimg.com/736x/fe/69/d0/fe69d0da10ff5e5dae5cad8804c799e3.jpg",
+"https://i.pinimg.com/1200x/a2/27/c4/a227c489e44f0b82472336e0fcaaa502.jpg",
+"https://i.pinimg.com/1200x/c1/22/a0/c122a049480f2f4d6ce86e2788695d80.jpg",
+
+],
+mapQuery:"Jodhpur, Rajasthan, India",
+things:"Explore the ramparts and museum inside Mehrangarh Fort, wander the blue lanes of the old city, and shop for spices and textiles at the Clock Tower market.",
+reach:"Jodhpur Airport and Jodhpur Junction railway station link the city to Delhi, Mumbai, and Jaipur, with regular buses from across Rajasthan.",
+food:"Try mirchi bada and makhaniya lassi, a thick saffron-flavoured yogurt drink that's a Jodhpur speciality.",
+extraImages:[
+"https://i.pinimg.com/736x/74/47/c0/7447c0f46c14faa849c5ecfe65a4019d.jpg",
+"https://i.pinimg.com/736x/d6/8b/6e/d68b6e57287249d7176034141e795e18.jpg",
+"https://i.pinimg.com/1200x/08/0a/fb/080afb717a6622aa78266165cc810ace.jpg"
+]
+},
+
+jaisalmer:{
+title:"Jaisalmer",
+location:"Jaisalmer lies deep in the Thar Desert in far-western Rajasthan, close to the Pakistan border, built almost entirely from golden-yellow sandstone.",
+bestTime:"November to February is the best time to visit Jaisalmer, when desert nights are cool enough for camping and camel safaris.",
+highlights:"Jaisalmer Fort, Patwon Ki Haveli, Sam Sand Dunes, camel safaris, folk music evenings, and desert camping under the stars.",
+about:"Jaisalmer is a living fort city rising from the desert like a golden mirage, still home to shops, homes, and temples within its walls. The surrounding dunes offer classic Thar Desert camel-safari experiences.",
+images:[
+"https://i.pinimg.com/1200x/50/b5/03/50b503a7d7537f8e03b14664d41827f7.jpg",
+"https://i.pinimg.com/736x/ec/67/d2/ec67d2eb49ae92f7fc1c121ba46d67c6.jpg",
+"https://i.pinimg.com/736x/40/dd/bf/40ddbff00230a3a08fccffa99f0f8514.jpg"
+
+],
+mapQuery:"Jaisalmer, Rajasthan, India",
+things:"Wander the carved havelis of Patwon Ki Haveli, ride a camel across the Sam Sand Dunes at sunset, and spend a night under desert stars at a dune camp.",
+reach:"Jaisalmer Airport has limited flights; most travellers arrive via Jaisalmer railway station or overnight buses from Jodhpur and Jaipur.",
+food:"Try ker sangri and bajre ki roti, hearty millet flatbreads suited to the desert climate, paired with spicy red chilli garlic chutney.",
+extraImages:[
+"https://i.pinimg.com/736x/09/a4/67/09a4672634e3bf3432347e61a2d7f088.jpg",
+"https://i.pinimg.com/736x/f7/34/ea/f734ea3350c395280386879e9f0d5ccd.jpg",
+"https://i.pinimg.com/736x/63/08/8a/63088afe6c149f4e16863af8447d46cb.jpg"
+]
+},
+
+pushkar:{
+title:"Pushkar",
+location:"Pushkar is a small holy town in Ajmer district, central Rajasthan, set beside a sacred lake ringed by 52 bathing ghats.",
+bestTime:"October to March is best for visiting Pushkar, with the famous Pushkar Camel Fair usually held in November.",
+highlights:"Pushkar Lake, Brahma Temple, camel fair, lakeside ghats, rooftop cafes, and vibrant flea markets.",
+about:"Pushkar is one of Hinduism's holiest towns, home to the rare Brahma Temple and a tranquil lake believed to have healing powers. It's equally known for its bohemian market streets and the massive annual camel fair.",
+images:[
+"https://i.pinimg.com/736x/10/8d/b2/108db260e6b7f0db10a32eacc1f695e9.jpg",
+"https://i.pinimg.com/736x/23/97/fd/2397fd363e7d706d296fdb1d502b51cc.jpg",
+"https://i.pinimg.com/1200x/26/b8/0e/26b80e168ae785d7112910347d20f5db.jpg"
+],
+mapQuery:"Pushkar, Rajasthan, India",
+things:"Take a peaceful walk around the ghats of Pushkar Lake, visit the sacred Brahma Temple, and browse handmade jewellery and textiles in the market lanes.",
+reach:"Nearest airport is Kishangarh (around 25 km), with Ajmer Junction railway station about 15 km away and well connected by road.",
+food:"Being a vegetarian holy town, try malpua, a sweet fried pancake, alongside classic Rajasthani thalis at rooftop cafes overlooking the lake.",
+extraImages:[
+"https://i.pinimg.com/736x/ba/64/6f/ba646f133aae71a9c2307c0ec7a4c41b.jpg",
+"https://i.pinimg.com/1200x/31/36/26/31362606de43d06caf10cc613afbd4f5.jpg",
+"https://i.pinimg.com/736x/23/97/fd/2397fd363e7d706d296fdb1d502b51cc.jpg"
+]
+},
+
+mountabu:{
+title:"Mount Abu",
+location:"Mount Abu is Rajasthan's only hill station, perched in the Aravalli Range in the south of the state, near the Gujarat border.",
+bestTime:"February to June and September to November are ideal for visiting Mount Abu, offering cool relief from the surrounding desert plains.",
+highlights:"Dilwara Jain Temples, Nakki Lake, Guru Shikhar peak, Sunset Point, and wildlife at the Mount Abu Sanctuary.",
+about:"Mount Abu is a green, cool retreat above the desert, famous for the intricately carved marble Dilwara Temples. Its lake, viewpoints, and pleasant climate make it a popular escape from Rajasthan's heat.",
+images:[
+"https://i.pinimg.com/1200x/ba/95/dd/ba95ddd77a8e3eb1df8288c7c54d9001.jpg",
+"https://i.pinimg.com/736x/3d/dd/9f/3ddd9f6ae716b6e8d74b541e1d520240.jpg",
+
+],
+mapQuery:"Mount Abu, Rajasthan, India",
+things:"Marvel at the intricate marble carvings inside the Dilwara Temples, row a boat on Nakki Lake, and catch the sunset from Guru Shikhar, Rajasthan's highest peak.",
+reach:"Nearest airport is Udaipur (around 185 km) and nearest railway station is Abu Road, about 28 km away, with regular buses onward.",
+food:"Try Gujarati-influenced thalis and local Rajasthani snacks, widely available given Mount Abu's proximity to the Gujarat border.",
+extraImages:[
+"https://i.pinimg.com/236x/ad/f5/3a/adf53a8abbf38fda72832fc762aaf7e3.jpg",
+"https://i.pinimg.com/736x/02/f2/03/02f20378f61a4282c74591dc6c8f6fa5.jpg",
+"https://i.pinimg.com/236x/59/05/fb/5905fbb89a7ed6f64a259bdc20f34de5.jpg"
+]
+},
+
+bikaner:{
+title:"Bikaner",
+location:"Bikaner is located in the northern part of the Thar Desert in Rajasthan, founded in 1488 and known for its imposing sandstone fort.",
+bestTime:"October to March is best for visiting Bikaner, avoiding the extreme desert summer heat.",
+highlights:"Junagarh Fort, Karni Mata Temple, camel breeding farm, Lalgarh Palace, and traditional bhujia and sweet shops.",
+about:"Bikaner is a lesser-visited desert city built around the unconquered Junagarh Fort, richly decorated with mirrored halls and courtyards. It's also home to the unusual rat-revering Karni Mata Temple nearby.",
+images:[
+"https://i.pinimg.com/736x/1c/3c/ab/1c3cab5875ef76da5e379b6e8b081477.jpg",
+"https://i.pinimg.com/736x/7a/e9/5c/7ae95c5710e09f49c646ffa15d467daf.jpg",
+"https://i.pinimg.com/736x/aa/0e/8b/aa0e8b95c58b38a1988008cee57c251e.jpg"
+],
+mapQuery:"Bikaner, Rajasthan, India",
+things:"Tour the ornate halls of Junagarh Fort, visit the unique Karni Mata rat temple in nearby Deshnoke, and see the camels at the National Research Centre on Camel.",
+reach:"Nal Airport has limited flights; Bikaner Junction railway station is well connected to Jaipur, Delhi, and Jodhpur, along with regular bus services.",
+food:"Bikaner is famous nationwide for its bhujia snack mix and rasgulla sweets, both worth picking up from the old city shops.",
+extraImages:[
+"https://i.pinimg.com/1200x/94/50/d5/9450d5d96af17f7148898754ed61de82.jpg",
+"https://i.pinimg.com/736x/94/2e/04/942e04af751dbe81470dfea0762c3bca.jpg",
+"https://i.pinimg.com/736x/1c/3c/ab/1c3cab5875ef76da5e379b6e8b081477.jpg"
+]
+},
+
+chittorgarh:{
+title:"Chittorgarh",
+location:"Chittorgarh is in southern Rajasthan, home to the vast Chittorgarh Fort, one of the largest forts in India and a UNESCO World Heritage Site.",
+bestTime:"October to March is the best time to visit Chittorgarh, with mild weather for exploring the sprawling fort complex on foot.",
+highlights:"Chittorgarh Fort, Vijay Stambh (Tower of Victory), Rani Padmini's Palace, Kirti Stambh, and Meera Temple.",
+about:"Chittorgarh is steeped in legends of valour and sacrifice, centred on its massive hilltop fort that withstood repeated sieges. Its towers and palaces tell the story of Rajput courage and the queens who once lived within its walls.",
+images:[
+"https://i.pinimg.com/736x/f1/26/07/f126078b3b578e5dfcddaa60ce24416c.jpg",
+"https://i.pinimg.com/736x/7f/5e/fd/7f5efd278052f5309ba56fe030a65594.jpg",
+"https://i.pinimg.com/736x/47/fe/25/47fe25dd12999aaae2951b42223ca6da.jpg"
+],
+mapQuery:"Chittorgarh Fort, Rajasthan, India",
+things:"Climb the seven gates leading up to Chittorgarh Fort, admire the carved Vijay Stambh tower, and visit Rani Padmini's Palace by the lotus pool.",
+reach:"Nearest airport is Udaipur (around 90 km), with Chittorgarh railway station connecting to Delhi, Mumbai, and Ajmer directly.",
+food:"Try traditional Mewari dishes like dal baati and safed maas, a mild white meat curry with a cashew-yogurt base.",
+extraImages:[
+"https://i.pinimg.com/736x/f9/47/2b/f9472b7335e5ce331d5fc927fae828b9.jpg",
+"https://i.pinimg.com/736x/cb/58/52/cb5852ec4d6a532e5eddf3d694dda2d4.jpg",
+"https://i.pinimg.com/736x/df/89/71/df8971d9dcd05e20a27d3e0e5af54226.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

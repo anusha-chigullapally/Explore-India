@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Bengal Tourism — Land of Rivers and Rhythms</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-maroon:#3a0d12;
+    --crimson:#7a1420;
+    --terracotta:#b03a2e;
+    --gold:#e0a83c;
+    --sand:#f7f0e6;
+    --ink:#22090b;
+}
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#3a0d12,#7a1420,#a13327,#c4552f);
+    color:var(--ink);
+}
+
+h1,h2,h3,#placeTitle{
+    font-family:'Playfair Display', serif;
+}
+
+/* NAVBAR */
+.navbar{
+    background:rgba(26,7,10,0.55);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+    padding:14px 0;
+}
+
+.navbar.scrolled{
+    background:rgba(26,7,10,0.9);
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    padding:8px 0;
+}
+
+.navbar-brand{
+    letter-spacing:4px;
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    color:var(--gold) !important;
+}
+
+.navbar-nav .nav-link{
+    color:#f2f2f2 !important;
+    position:relative;
+    margin:0 8px;
+}
+
+.navbar-nav .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0%;
+    height:2px;
+    background:var(--gold);
+    transition:0.35s;
+}
+
+.navbar-nav .nav-link:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(20,6,8,0.55), rgba(20,6,8,0.55)),url("WestBengal.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero div{
+    position:relative;
+    z-index:1;
+}
+
+.hero .eyebrow{
+    letter-spacing:6px;
+    font-size:14px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:72px;
+    font-weight:800;
+    text-shadow:0 0 25px rgba(0,0,0,0.8);
+    animation:floatText 4s ease-in-out infinite;
+}
+
+.hero p.tagline{
+    font-size:20px;
+    font-weight:300;
+    letter-spacing:1px;
+    max-width:600px;
+    margin:10px auto 0;
+}
+
+@keyframes floatText{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.scroll-cue{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:24px;
+    animation:bounce 2s infinite;
+    z-index:1;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,10px);}
+}
+
+/* BUTTON */
+.btn-success{
+    background:var(--terracotta);
+    border:none;
+    transition:0.4s;
+    padding:12px 30px;
+    border-radius:50px;
+    font-weight:500;
+}
+
+.btn-success:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(224,168,60,0.6);
+    background:#8f2e21;
+}
+
+/* GLASS CARD */
+.info-card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* INFO BOX */
+.info-box{
+    background:rgba(255,255,255,0.18);
+    padding:22px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border-left:5px solid var(--gold);
+    transition:0.4s;
+}
+
+.info-box:hover{
+    transform:scale(1.04) translateX(4px);
+    background:rgba(255,255,255,0.26);
+}
+
+.info-box h4{
+    margin-bottom:6px;
+}
+
+.info-card,.card,#gallery{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    margin:50px 0 10px;
+    color:var(--sand);
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    color:rgba(255,255,255,0.75);
+    margin-bottom:40px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+/* PLACES SECTION */
+#places{
+    background:linear-gradient(135deg,#fbeee3,#f3cdb8 40%,#e79a72);
+    border-radius:40px;
+    padding:50px 40px;
+    margin:100px 8% 60px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+#places h2.section-heading{
+    color:var(--crimson);
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+}
+
+#places p.section-sub{
+    color:#5a2d20;
+}
+
+/* CARDS */
+.card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    background:white;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card img{
+    height:250px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card .tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:rgba(26,7,10,0.75);
+    color:var(--gold);
+    padding:5px 14px;
+    border-radius:50px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.name{
+    color:var(--ink);
+    font-weight:600;
+    font-size:20px;
+    padding:16px;
+    text-align:center;
+    background:white;
+    font-family:'Playfair Display', serif;
+}
+
+/* CAROUSEL */
+.carousel-inner img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.place-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.82);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+}
+
+.modal-content-custom{
+    background:linear-gradient(160deg,#3a0d12,#7a1420);
+    backdrop-filter:blur(18px);
+    width:90%;
+    max-width:900px;
+    border-radius:25px;
+    padding:20px;
+    position:relative;
+    animation:zoomIn 0.4s ease;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.btn{
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:20px;
+    color:var(--ink);
+    background:var(--gold);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    text-align:center;
+    line-height:40px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.slider-img{
+    height:400px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+#placeDetails .info-card p{
+    line-height:1.7;
+}
+
+#placeDetails #placeTitle{
+    color:var(--gold);
+}
+
+/* EXTRA INFO (Explore More) */
+.extra-info{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.6s ease, opacity 0.5s ease;
+}
+
+.extra-info.open{
+    max-height:2000px;
+    opacity:1;
+}
+
+.extra-divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin:26px 0 18px;
+}
+
+.extra-divider::before,
+.extra-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,0.25);
+}
+
+.extra-divider span{
+    padding:0 14px;
+    white-space:nowrap;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.extra-img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.35);
+    transition:0.4s;
+}
+
+.extra-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 14px 28px rgba(0,0,0,0.5);
+}
+
+.extra-box{
+    background:rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 20px;
+    margin-bottom:14px;
+    border-left:4px solid var(--gold);
+}
+
+.extra-box h5{
+    font-family:'Playfair Display', serif;
+    color:var(--gold);
+    margin-bottom:6px;
+}
+
+@media(max-width:576px){
+    .extra-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* GALLERY */
+.carousel-caption h5{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+}
+
+/* FOOTER */
+footer{
+    background:rgba(26,7,10,0.85);
+    color:rgba(255,255,255,0.7);
+    text-align:center;
+    padding:30px 10px;
+    margin-top:60px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero p.tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+
+    #places{
+        margin:60px 15px 40px;
+        padding:30px 15px;
+    }
+
+    .info-card{
+        padding:20px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    .slider-img{
+        height:250px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+
+<a href="places.html" class="btn btn-outline-light me-3">⬅</a>
+
+<a class="navbar-brand fw-bold" href="#">WEST BENGAL</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#places">Places</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<p class="eyebrow">West Bengal Tourism</p>
+<h1>Land of Rivers and Rhythms</h1>
+<p class="tagline">From Himalayan tea gardens to Sundarbans mangroves and the cultural heartbeat of Kolkata.</p>
+<a href="#places" class="btn btn-success btn-lg mt-4">Explore Now</a>
+</div>
+<div class="scroll-cue">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="container">
+<h2 class="title">About West Bengal</h2>
+<p class="subtitle">A state stretching from the Himalayas down to the Bay of Bengal</p>
+
+<div class="row align-items-center info-card">
+
+<div class="col-md-6">
+
+<div class="info-box">
+<h4>📍 Location</h4>
+<p>West Bengal lies in eastern India, bordered by the Himalayas in the north and the Bay of Bengal in the south, with Kolkata as its capital.</p>
+</div>
+
+<div class="info-box">
+<h4>⏰ Best Time to Visit</h4>
+<p>October to March is the best time to explore West Bengal, offering cool, dry weather across both the hills and the plains.</p>
+</div>
+
+<div class="info-box">
+<h4>✨ Why Visit?</h4>
+<p>Famous for colonial heritage, Darjeeling tea gardens, the Sundarbans mangrove forests, Durga Puja festivities, and rich Bengali art and cuisine.</p>
+</div>
+
+</div>
+
+<div class="col-md-6 text-center">
+<img src="https://i.pinimg.com/1200x/64/9c/8a/649c8a2ccd51952cc6ec82ec9a36a005.jpg" class="img-fluid rounded" style="max-height:300px;">
+<p class="mt-2 fw-bold">West Bengal on India Map</p>
+</div>
+
+</div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="container">
+
+<h2 class="text-center fw-bold mb-1 section-heading">Famous Places</h2>
+<p class="text-center section-sub mb-4">Eight destinations, eight different moods</p>
+
+<div class="row g-3">
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('darjeeling')">
+<span class="tag">Hill Station</span>
+<img src="https://i.pinimg.com/1200x/e9/de/32/e9de3281fdd96526fa27bd88ce0af6ea.jpg">
+<div class="name">Darjeeling</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kolkata')">
+<span class="tag">Heritage City</span>
+<img src="https://i.pinimg.com/1200x/e2/23/bf/e223bfafa2725bd1434f89e75536478e.jpg">
+<div class="name">Kolkata</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('sundarbans')">
+<span class="tag">Mangrove Delta</span>
+<img src="https://i.pinimg.com/736x/08/51/06/085106106beca402be501c037d0d3211.jpg">
+<div class="name">Sundarbans</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('kalimpong')">
+<span class="tag">Hill Town</span>
+<img src="https://i.pinimg.com/736x/cc/a6/15/cca6158ad6003e48625d9493612c3810.jpg">
+<div class="name">Kalimpong</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('digha')">
+<span class="tag">Beach</span>
+<img src="https://i.pinimg.com/736x/3d/47/3b/3d473ba7f79b9673163172aa3a91ee41.jpg">
+<div class="name">Digha</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('shantiniketan')">
+<span class="tag">Cultural Town</span>
+<img src="https://i.pinimg.com/736x/91/a1/9b/91a19baaf0e148199329da0c4baf3f7b.jpg">
+<div class="name">Shantiniketan</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('mirik')">
+<span class="tag">Lake Town</span>
+<img src="https://i.pinimg.com/1200x/fe/06/b0/fe06b030ad2c2653b2d9bf4df30fb19f.jpg">
+<div class="name">Mirik</div>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card" onclick="showPlace('murshidabad')">
+<span class="tag">Heritage</span>
+<img src="https://i.pinimg.com/736x/93/26/2a/93262a1bff5f1c4c130f087d68eb9a47.jpg">
+<div class="name">Murshidabad</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="placeModal" class="place-modal">
+
+<div class="close-btn" onclick="closeModal()">×</div>
+
+<div class="modal-content-custom">
+
+<!-- SLIDER -->
+<div id="carouselPlace" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner" id="sliderImages"></div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselPlace" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselPlace" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+
+<!-- PLACE DETAILS -->
+<section id="placeDetails" class="container my-4" style="display:none;">
+
+<div class="info-card">
+
+<h2 id="placeTitle" class="text-center mb-4"></h2>
+
+<p><b>📍 Location:</b> <span id="placeLocation"></span></p>
+<p><b>⏰ Best Time to Visit:</b> <span id="placeBestTime"></span></p>
+<p><b>✨ Highlights:</b> <span id="placeHighlights"></span></p>
+<p><b>🧭 About:</b> <span id="placeAbout"></span></p>
+
+<!-- EXTRA / EXPANDED INFO -->
+<div id="extraInfo" class="extra-info">
+
+<div class="extra-divider"><span>More about this place</span></div>
+
+<div class="extra-grid">
+<img id="extraImg1" class="extra-img" src="" alt="">
+<img id="extraImg2" class="extra-img" src="" alt="">
+<img id="extraImg3" class="extra-img" src="" alt="">
+</div>
+
+<div class="extra-box">
+<h5>🎒 Things To Do</h5>
+<p id="placeThings"></p>
+</div>
+
+<div class="extra-box">
+<h5>🚗 How To Reach</h5>
+<p id="placeReach"></p>
+</div>
+
+<div class="extra-box">
+<h5>🍽️ Local Flavour</h5>
+<p id="placeFood"></p>
+</div>
+
+</div>
+
+<div class="mt-4 d-flex gap-3 flex-wrap">
+<button id="exploreBtn" class="btn btn-success px-4 py-2 rounded-pill shadow" onclick="toggleExplore()">Explore More</button>
+<button id="mapBtn" class="btn btn-primary px-4 py-2 rounded-pill shadow" onclick="openMap()">View Map</button>
+</div>
+
+</div>
+
+</section>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="container my-5">
+
+<h2 class="title">Culture Gallery</h2>
+<p class="subtitle">A few glimpses of what's waiting</p>
+
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://i.pinimg.com/1200x/e2/23/bf/e223bfafa2725bd1434f89e75536478e.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Kolkata</h5>
+<p>Trams, colonial facades, and endless adda.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/1200x/e9/de/32/e9de3281fdd96526fa27bd88ce0af6ea.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Darjeeling</h5>
+<p>Tea gardens rolling into the clouds.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/08/51/06/085106106beca402be501c037d0d3211.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Sundarbans</h5>
+<p>Mangrove creeks and the royal Bengal tiger.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://i.pinimg.com/736x/91/a1/9b/91a19baaf0e148199329da0c4baf3f7b.jpg" class="d-block w-100">
+<div class="carousel-caption">
+<h5>Shantiniketan</h5>
+<p>Tagore's open-air university town.</p>
+</div>
+</div>
+
+</div>
+
+<button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+
+<button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>🐅 West Bengal Tourism &middot; Explore the Land of Rivers and Rhythms &middot; Crafted for wanderers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+window.addEventListener("scroll",function(){
+document.querySelector(".navbar").classList.toggle("scrolled",window.scrollY>50)
+})
+</script>
+
+<script>
+let currentMapQuery="";
+
+function toggleExplore(){
+let extra=document.getElementById("extraInfo");
+let btn=document.getElementById("exploreBtn");
+
+extra.classList.toggle("open");
+
+if(extra.classList.contains("open")){
+btn.innerText="Show Less";
+extra.scrollIntoView({behavior:"smooth", block:"nearest"});
+}else{
+btn.innerText="Explore More";
+}
+}
+
+function openMap(){
+if(!currentMapQuery) return;
+let url="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(currentMapQuery);
+window.open(url,"_blank");
+}
+
+function showPlace(place){
+
+document.getElementById("placeModal").style.display="flex";
+document.getElementById("placeDetails").style.display="block";
+
+let data={
+
+darjeeling:{
+title:"Darjeeling",
+location:"Darjeeling is a hill town in the Himalayan foothills of northern West Bengal, around 660 km from Kolkata, at roughly 2050 meters elevation.",
+bestTime:"October to December and March to May are best, offering clear mountain views and the freshest tea harvests.",
+highlights:"Tiger Hill sunrise, Darjeeling Himalayan Railway (toy train), tea estates, Himalayan Zoological Park, and views of Kanchenjunga.",
+about:"Darjeeling is world-famous for its tea gardens, colonial-era charm, and views of Kanchenjunga, the world's third-highest peak. The town's misty ridges and toy train have made it one of India's most beloved hill stations.",
+images:[
+"https://i.pinimg.com/1200x/64/86/96/648696f468665ac6030bed26eb64bc69.jpg",
+"https://i.pinimg.com/736x/36/2f/b7/362fb76746f5da152fef95600894894d.jpg",
+],
+mapQuery:"Darjeeling, West Bengal, India",
+things:"Catch sunrise over Kanchenjunga from Tiger Hill, ride the UNESCO-listed toy train, and tour a working tea estate for a tasting session.",
+reach:"Nearest airport is Bagdogra (about 70 km) and nearest railhead is New Jalpaiguri, both connected to Darjeeling by road or the toy train.",
+food:"Try steaming momos and thukpa, plus a fresh cup of first-flush Darjeeling tea straight from the source.",
+extraImages:[
+"https://i.pinimg.com/1200x/64/86/96/648696f468665ac6030bed26eb64bc69.jpg",
+"https://i.pinimg.com/736x/36/2f/b7/362fb76746f5da152fef95600894894d.jpg",
+"https://i.pinimg.com/1200x/e9/de/32/e9de3281fdd96526fa27bd88ce0af6ea.jpg"
+]
+},
+
+kolkata:{
+title:"Kolkata",
+location:"Kolkata is the capital of West Bengal, located on the eastern bank of the Hooghly River in the Gangetic delta.",
+bestTime:"October to March is the best time to visit Kolkata, with cool, comfortable weather ideal for exploring the city on foot.",
+highlights:"Victoria Memorial, Howrah Bridge, Indian Museum, College Street book market, Kalighat Temple, and Durga Puja festivities.",
+about:"India's former colonial capital, Kolkata is the cultural and intellectual heart of eastern India, known for its grand colonial architecture, literary heritage, art scene, and unmatched street food culture.",
+images:[
+"https://i.pinimg.com/736x/64/a1/a9/64a1a99287ed3ef9108ca74a952255fa.jpg",
+"https://i.pinimg.com/736x/ee/72/9a/ee729a61294d267a87c3371d0b7a5965.jpg",
+"https://i.pinimg.com/1200x/c4/a8/be/c4a8be0da14a1f6176226562768c37cb.jpg",
+],
+mapQuery:"Kolkata, West Bengal, India",
+things:"Walk across the iconic Howrah Bridge, visit the marble grandeur of Victoria Memorial, browse secondhand books at College Street, and ride Asia's last operational tram.",
+reach:"Kolkata has its own international airport (Netaji Subhas Chandra Bose) and is a major railway hub connected to all of India.",
+food:"Try kathi rolls, puchka (Bengal's version of pani puri), and finish with a plate of rosogolla or mishti doi.",
+extraImages:[
+"https://i.pinimg.com/1200x/8f/ff/7d/8fff7d231527ce05a4cdb325bb33fe25.jpg",
+"https://i.pinimg.com/236x/96/c0/15/96c015934fc8f3eb7cc6da9a0d03cdbf.jpg",
+"https://i.pinimg.com/736x/ee/72/9a/ee729a61294d267a87c3371d0b7a5965.jpg"
+]
+},
+
+sundarbans:{
+title:"Sundarbans",
+location:"The Sundarbans is a vast mangrove delta in southern West Bengal, where the Ganges river system meets the Bay of Bengal, about 100 km from Kolkata.",
+bestTime:"November to February offers the coolest weather and the best chances of wildlife sightings on river safaris.",
+highlights:"Royal Bengal Tiger reserve, mangrove creek boat safaris, Sajnekhali Wildlife Sanctuary, and diverse birdlife.",
+about:"The world's largest mangrove forest and a UNESCO World Heritage Site, the Sundarbans is home to the elusive Royal Bengal Tiger along with crocodiles, spotted deer, and hundreds of bird species, all explored by boat through winding tidal creeks.",
+images:[
+"https://i.pinimg.com/736x/b8/7e/c8/b87ec8d54cae4512c26e8213f8579894.jpg",
+"https://i.pinimg.com/736x/0c/59/57/0c5957a5273fe8b793397bcf375475b5.jpg",
+"https://i.pinimg.com/736x/70/43/a6/7043a64c58bb5cb6166936c66fbf4e46.jpg"
+],
+mapQuery:"Sundarbans National Park, West Bengal, India",
+things:"Take a guided boat safari through the mangrove creeks, watch for tiger pug marks and birdlife at Sajnekhali, and visit a local delta village to see traditional honey-collecting practices.",
+reach:"Nearest access point is Godkhali/Sonakhali, about 3 hours by road from Kolkata, followed by a boat transfer into the delta.",
+food:"Try fresh river fish curry and locally harvested mangrove forest honey, both delta specialities.",
+extraImages:[
+"https://i.pinimg.com/236x/98/f0/39/98f039481b5ed8030e4cf6aef7277f28.jpg",
+"https://i.pinimg.com/736x/0c/59/57/0c5957a5273fe8b793397bcf375475b5.jpg",
+"https://i.pinimg.com/736x/70/43/a6/7043a64c58bb5cb6166936c66fbf4e46.jpg"
+]
+},
+
+kalimpong:{
+title:"Kalimpong",
+location:"Kalimpong is a hill town in northern West Bengal near Darjeeling, perched at around 1250 meters overlooking the Teesta River valley.",
+bestTime:"March to June and September to December offer the clearest skies and most comfortable temperatures.",
+highlights:"Deolo Hill viewpoint, Durpin Monastery, flower nurseries, Teesta River views, and colonial-era architecture.",
+about:"Quieter than its famous neighbour Darjeeling, Kalimpong is known for its flower nurseries, Buddhist monasteries, and relaxed pace, set against sweeping views of the Teesta valley and distant snow peaks.",
+images:[
+"https://i.pinimg.com/736x/ab/e1/8b/abe18b9431465f18bf79023790fbd74e.jpg",
+"https://i.pinimg.com/736x/cb/4f/88/cb4f882c973618c1dbbaf49c4892f0d2.jpg",
+"https://i.pinimg.com/236x/8b/a0/90/8ba090857051600e7edd5750625f43f0.jpg"
+],
+mapQuery:"Kalimpong, West Bengal, India",
+things:"Visit the orchid and cactus nurseries the town is famous for, tour Durpin Dara Monastery, and take in valley views from Deolo Hill.",
+reach:"Nearest airport is Bagdogra (about 80 km) and nearest railhead is New Jalpaiguri, both connected by regular taxis.",
+food:"Try local Tibetan-influenced momos and thukpa, along with Kalimpong's famous handmade cheese.",
+extraImages:[
+"https://i.pinimg.com/736x/ab/e1/8b/abe18b9431465f18bf79023790fbd74e.jpg",
+"https://i.pinimg.com/736x/cb/4f/88/cb4f882c973618c1dbbaf49c4892f0d2.jpg",
+"https://i.pinimg.com/236x/8b/a0/90/8ba090857051600e7edd5750625f43f0.jpg"
+]
+},
+
+digha:{
+title:"Digha",
+location:"Digha is a beach town on the Bay of Bengal coast in East Midnapore district, about 185 km south-west of Kolkata.",
+bestTime:"October to February offers the most pleasant weather for beach walks and sightseeing along the coast.",
+highlights:"Long sandy beach, Marine Aquarium and Research Centre, New Digha promenade, and nearby Shankarpur fishing harbour.",
+about:"Digha is one of Bengal's most popular seaside getaways, known for its long flat beach, breezy promenade, and easy accessibility from Kolkata, making it a favourite weekend escape.",
+images:[
+"https://i.pinimg.com/736x/65/30/30/653030d83f5e5bcc1dd9617d5bd5a777.jpg",
+"https://i.pinimg.com/736x/52/fe/2a/52fe2ad4199d78ba748e2ef18b9035af.jpg",
+"https://i.pinimg.com/736x/73/3f/53/733f536a317923592e87137453d532dc.jpg"
+],
+mapQuery:"Digha, West Bengal, India",
+things:"Walk along the New Digha promenade at sunset, visit the Marine Aquarium and Research Centre, and take a short trip to the fishing harbour at Shankarpur.",
+reach:"Nearest railway station is Digha itself, well connected to Kolkata by direct trains and buses (around 3-4 hours by road).",
+food:"Sample fresh catch from the Bay of Bengal at beachside shacks, especially prawns and pomfret fry.",
+extraImages:[
+"https://i.pinimg.com/736x/65/30/30/653030d83f5e5bcc1dd9617d5bd5a777.jpg",
+"https://i.pinimg.com/736x/52/fe/2a/52fe2ad4199d78ba748e2ef18b9035af.jpg",
+"https://i.pinimg.com/736x/73/3f/53/733f536a317923592e87137453d532dc.jpg"
+]
+},
+
+shantiniketan:{
+title:"Shantiniketan",
+location:"Shantiniketan is a small university town in the Birbhum district of West Bengal, about 160 km north of Kolkata.",
+bestTime:"October to March is best, particularly around the Poush Mela festival in late December for a full cultural experience.",
+highlights:"Visva-Bharati University, Rabindra Bhavan museum, open-air classes under trees, local handicraft markets, and the Poush Mela fair.",
+about:"Founded by Nobel laureate Rabindranath Tagore, Shantiniketan is a serene town built around his vision of learning in harmony with nature, home to Visva-Bharati University and a living centre of Bengali art, music, and craft traditions.",
+images:[
+"https://i.pinimg.com/736x/91/a1/9b/91a19baaf0e148199329da0c4baf3f7b.jpg",
+"https://i.pinimg.com/1200x/87/f1/a0/87f1a01ebd4f26c6d988782ae8c27e32.jpg",
+"https://i.pinimg.com/736x/fe/c2/df/fec2df16d59f390927d29d0531d3d047.jpg"
+],
+mapQuery:"Shantiniketan, West Bengal, India",
+things:"Tour the Rabindra Bhavan museum dedicated to Tagore, browse handwoven textiles and batik at the local haat market, and attend an open-air music or dance recital if in season.",
+reach:"Nearest railway station is Bolpur, about 3 km from Shantiniketan, with regular trains from Kolkata's Howrah station.",
+food:"Try traditional Bengali sweets like sandesh and pantua at the local shops around the university town.",
+extraImages:[
+"https://i.pinimg.com/736x/91/a1/9b/91a19baaf0e148199329da0c4baf3f7b.jpg",
+"https://i.pinimg.com/1200x/87/f1/a0/87f1a01ebd4f26c6d988782ae8c27e32.jpg",
+"https://i.pinimg.com/736x/fe/c2/df/fec2df16d59f390927d29d0531d3d047.jpg"  
+]
+},
+
+mirik:{
+title:"Mirik",
+location:"Mirik is a small lake town in the Darjeeling district of West Bengal, around 50 km from Darjeeling town, near the Nepal border.",
+bestTime:"October to June is best for clear weather; avoid the heavy monsoon months of July and August.",
+highlights:"Sumendu Lake boating, orange orchards, tea gardens, Bokar Monastery, and views toward the Nepal hills.",
+about:"Mirik is a peaceful lakeside town centred around Sumendu Lake, surrounded by orange orchards, tea gardens, and pine forests, offering a quieter alternative to the busier hill stations nearby.",
+images:[
+"https://i.pinimg.com/736x/5c/6f/43/5c6f430ef206c1d45eeb69146aae7837.jpg",
+"https://i.pinimg.com/736x/d9/98/35/d9983571725f4efdb81af4a67ac089a9.jpg",
+"https://i.pinimg.com/1200x/8d/3d/90/8d3d9020ad6400d63e162ebc5dadf3d4.jpg"
+],
+mapQuery:"Mirik, West Bengal, India",
+things:"Row a boat across Sumendu Lake, walk through the surrounding orange orchards, and visit the colourful Bokar Monastery on the hillside.",
+reach:"Nearest airport is Bagdogra (about 55 km) and nearest railhead is New Jalpaiguri, both connected to Mirik by regular taxis.",
+food:"Try fresh oranges from the local orchards in season, along with Tibetan-style momos and noodle soups.",
+extraImages:[
+"https://i.pinimg.com/736x/5c/6f/43/5c6f430ef206c1d45eeb69146aae7837.jpg",
+"https://i.pinimg.com/736x/d9/98/35/d9983571725f4efdb81af4a67ac089a9.jpg",
+"https://i.pinimg.com/1200x/8d/3d/90/8d3d9020ad6400d63e162ebc5dadf3d4.jpg"
+]
+},
+
+murshidabad:{
+title:"Murshidabad",
+location:"Murshidabad is a historic town on the banks of the Bhagirathi River in West Bengal, about 200 km north of Kolkata.",
+bestTime:"October to March offers the most comfortable weather for exploring the town's many historic monuments on foot.",
+highlights:"Hazarduari Palace, Katra Mosque, Nizamat Imambara, Jahan Kosha Cannon, and Bengal's former Nawabi-era heritage.",
+about:"Once the capital of Bengal under the Nawabs, Murshidabad is dotted with grand palaces, mosques, and tombs that recall its 18th-century glory, offering a deep dive into Bengal's pre-colonial and early-colonial history.",
+images:[
+"https://i.pinimg.com/736x/93/26/2a/93262a1bff5f1c4c130f087d68eb9a47.jpg",
+"https://i.pinimg.com/1200x/3f/60/87/3f6087449ce22285d0c6729bf1b77a6e.jpg",
+"https://i.pinimg.com/736x/ab/41/9e/ab419e25a2aee5adebf752fad7344733.jpg"
+],
+mapQuery:"Murshidabad, West Bengal, India",
+things:"Tour the thousand-doored Hazarduari Palace and its museum, visit the Nizamat Imambara across the courtyard, and see the giant Jahan Kosha Cannon near the riverbank.",
+reach:"Nearest railway station is Berhampore Court, about 11 km away, with regular trains from Kolkata's Sealdah station.",
+food:"Try Murshidabadi mango varieties in season and the region's distinctive silk-town sweets like chhanabora.",
+extraImages:[
+"https://i.pinimg.com/736x/93/26/2a/93262a1bff5f1c4c130f087d68eb9a47.jpg",
+"https://i.pinimg.com/1200x/3f/60/87/3f6087449ce22285d0c6729bf1b77a6e.jpg",
+"https://i.pinimg.com/736x/ab/41/9e/ab419e25a2aee5adebf752fad7344733.jpg"
+]
+}
+
+};
+
+if(!data[place]) return;
+
+let p=data[place];
+
+document.getElementById("placeTitle").innerText=p.title;
+document.getElementById("placeLocation").innerText=p.location;
+document.getElementById("placeBestTime").innerText=p.bestTime;
+document.getElementById("placeHighlights").innerText=p.highlights;
+document.getElementById("placeAbout").innerText=p.about;
+
+/* EXTRA INFO */
+document.getElementById("placeThings").innerText=p.things;
+document.getElementById("placeReach").innerText=p.reach;
+document.getElementById("placeFood").innerText=p.food;
+
+document.getElementById("extraImg1").src=p.extraImages[0]||"";
+document.getElementById("extraImg2").src=p.extraImages[1]||"";
+document.getElementById("extraImg3").src=p.extraImages[2]||p.extraImages[0]||"";
+document.getElementById("extraImg1").alt=p.title;
+document.getElementById("extraImg2").alt=p.title;
+document.getElementById("extraImg3").alt=p.title;
+
+/* Reset the expanded section every time a new place opens */
+let extra=document.getElementById("extraInfo");
+extra.classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+
+/* Store this place's map query for the View Map button */
+currentMapQuery=p.mapQuery;
+
+/* SLIDER IMAGES */
+let slider="";
+
+p.images.forEach((img,index)=>{
+slider+=`
+<div class="carousel-item ${index==0?'active':''}">
+<img src="${img}" class="d-block w-100 slider-img">
+</div>
+`;
+});
+
+document.getElementById("sliderImages").innerHTML=slider;
+new bootstrap.Carousel(document.querySelector("#carouselPlace"));
+}
+
+function closeModal(){
+document.getElementById("placeModal").style.display="none";
+document.getElementById("extraInfo").classList.remove("open");
+document.getElementById("exploreBtn").innerText="Explore More";
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("placeModal")){
+closeModal();
+}
+}
+</script>
+</body>
+</html>

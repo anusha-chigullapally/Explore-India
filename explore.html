@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tourism Image Slider</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#dff6ff,#eef2ff,#ffffff);
+    min-height:100vh;
+}
+
+/* Container */
+.container{
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(14px);
+    border-radius:25px;
+    padding:30px;
+    margin:40px auto;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+/* Heading */
+
+h2{
+    font-size:40px;
+    font-weight:700;
+    color:#0d47a1;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+h2::after{
+    content:"";
+    display:block;
+    width:90px;
+    height:4px;
+    background:#0d6efd;
+    margin:12px auto;
+    border-radius:20px;
+}
+
+h4{
+    text-align:center;
+    color:#555;
+    font-weight:400;
+    margin-bottom:35px;
+}
+
+/* Back Button */
+
+.back-container{
+    margin-bottom:25px;
+}
+
+.back-btn{
+    border:none;
+    padding:12px 28px;
+    border-radius:40px;
+    background:linear-gradient(45deg,#ff6a00,#ee0979);
+    color:#fff;
+    font-weight:600;
+    transition:.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.back-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 35px rgba(0,0,0,.25);
+}
+
+/* Slider */
+
+.slider-wrapper{
+    position:relative;
+    overflow:hidden;
+    padding:25px 0;
+}
+
+.card-slider{
+    display:flex;
+    gap:35px;
+    transition:.6s;
+}
+
+/* Cards */
+
+.card,
+.expand-card{
+    min-width:300px;
+    height:390px;
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 12px 28px rgba(0,0,0,.15);
+}
+
+.card:hover,
+.expand-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 45px rgba(0,0,0,.25);
+}
+
+.card img,
+.expand-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.card:hover img,
+.expand-card:hover img{
+    transform:scale(1.15);
+}
+
+/* Overlay */
+
+.overlay{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    padding-bottom:25px;
+    background:linear-gradient(to top,
+            rgba(0,0,0,.85),
+            rgba(0,0,0,.2),
+            transparent);
+    opacity:0;
+    transition:.5s;
+    pointer-events:none;
+}
+
+.card:hover .overlay,
+.expand-card:hover .overlay{
+    opacity:1;
+}
+
+.overlay h5{
+    color:#fff;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* Expand Card */
+
+.expand-content{
+    position:absolute;
+    bottom:-100%;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    padding:22px;
+    background:rgba(255,255,255,.96);
+    transition:.55s;
+    color:#444;
+}
+
+.expand-card.active .expand-content{
+    bottom:0;
+}
+
+.expand-content h4{
+    color:#0d47a1;
+    font-weight:700;
+}
+
+.expand-content p{
+    font-size:15px;
+    line-height:1.7;
+}
+
+.expand-content b{
+    color:#000;
+}
+
+/* Map Button */
+
+.map-btn{
+    display:inline-block;
+    margin:10px 0;
+    padding:10px 20px;
+    background:#0d6efd;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.map-btn:hover{
+    background:#0b5ed7;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* Slider Buttons */
+
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    color:#0d6efd;
+    font-size:28px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
+    z-index:100;
+}
+
+.slider-btn:hover{
+    background:#0d6efd;
+    color:white;
+    transform:translateY(-50%) scale(1.1);
+}
+
+.prev{
+    left:-15px;
+}
+
+.next{
+    right:-15px;
+}
+
+/* Custom Modal (no Bootstrap JS dependency) */
+.custom-modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:2000;
+    padding:30px 15px;
+    overflow-y:auto;
+}
+
+.custom-modal-overlay.show{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.custom-modal-box{
+    background:#fff;
+    width:100%;
+    max-width:900px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    max-height:calc(100vh - 60px);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.custom-modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 24px;
+    border-bottom:1px solid #eee;
+}
+
+.custom-modal-header h4{
+    color:#0d47a1;
+    font-weight:700;
+    margin:0;
+}
+
+.custom-modal-close{
+    background:none;
+    border:none;
+    font-size:26px;
+    line-height:1;
+    color:#555;
+    cursor:pointer;
+    padding:4px 10px;
+    border-radius:50%;
+    transition:.2s;
+}
+
+.custom-modal-close:hover{
+    background:#f1f1f1;
+    color:#000;
+}
+
+.custom-modal-body{
+    padding:24px;
+    overflow-y:auto;
+}
+
+.custom-modal-footer{
+    padding:16px 24px;
+    border-top:1px solid #eee;
+    text-align:right;
+}
+
+.btn-primary{
+    border:none;
+    border-radius:30px;
+    padding:10px 30px;
+    background:linear-gradient(45deg,#0d6efd,#6f42c1);
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:scale(1.05);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#0d6efd;
+    border-radius:20px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+h2{
+    font-size:28px;
+}
+
+.card,
+.expand-card{
+    min-width:260px;
+    height:350px;
+}
+
+.slider-btn{
+    width:50px;
+    height:50px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container py-2">
+<div class="back-container">
+    <a href="index.html">
+        <button class="back-btn">⬅ Back to Home</button>
+    </a>
+<h2 class="text-center fw-bold mb-2"> Offbeat Tourist Places in India</h2>
+<h4>a less crowded, uncommon, and unique place that is not part of the usual tourist route. 🌿✨</h4>
+
+<div class="slider-wrapper">
+
+<button class="slider-btn prev" onclick="slideLeft()">❮</button>
+<button class="slider-btn next" onclick="slideRight()">❯</button>
+
+<div class="card-slider" id="slider">
+
+<!-- Ziro Valley -->
+<div class="card" onclick="showModal(this)"
+data-title="Ziro Valley"
+data-img="https://i.pinimg.com/1200x/0e/8a/91/0e8a91e3f6184bc9c32eb66355e8fd36.jpg"
+data-map="https://maps.google.com/?q=Ziro+Valley+Arunachal+Pradesh"
+data-time=" March to May(pleasant weather & greenary)
+            September- October (for famous Ziro Music festival)"
+data-special="A UNESCO World Heritage tentative site known for its unique Apatani tribal culture and sustainable wet rice cultivation.
+Surrounded by pine forests, misty hills, and lush green landscapes, it is one of the most scenic valleys in Northeast India."
+data-info="Located in Arunachal Pradesh.
+           Perfect destination for nature lovers, cultural explorers, and slow travel.
+           Offers a rare mix of tribal traditions, music, and untouched natural beauty .">
+
+<img src="https://i.pinimg.com/1200x/0e/8a/91/0e8a91e3f6184bc9c32eb66355e8fd36.jpg">
+<div class="overlay"><h5>Ziro Valley</h5></div>
+</div>
+
+<!-- Pulga -->
+<div class="card" onclick="showModal(this)"
+data-title="Pulga"
+data-img="https://i.pinimg.com/736x/ef/8f/f7/ef8ff7c95905cdcf15c490a5b6732bf3.jpg"
+data-map="https://maps.google.com/?q=+Pulga"
+data-time="April-June, September-November"
+data-special="A peaceful Himalayan village surrounded by dense “Fairy Forest” and wooden houses.
+No roads — you reach here by a short scenic trek, which keeps it untouched."
+data-info="Located in Mehrauli, Delhi.
+Perfect for digital detox, slow travel, and mountain solitude.">
+
+<img src="https://i.pinimg.com/736x/ef/8f/f7/ef8ff7c95905cdcf15c490a5b6732bf3.jpg">
+<div class="overlay"><h5>Pulga</h5></div>
+</div>
+
+<!-- Chanderi  -->
+<div class="card" onclick="showModal(this)"
+data-title=" chanderi"
+data-img="https://i.pinimg.com/736x/4a/8c/ad/4a8cad6ca4ca6119badf4b5280dfb8e6.jpg"
+data-map="https://maps.google.com/?q=Chanderi+Madhya+Pradesh"
+data-time="Octobar to March"
+data-special="Medieval forts, stepwells and world-famous Chanderi sarees.
+A heritage town with almost no crowd."
+data-info="Located in Madhya Pradesh.
+For raw history, architecture & textile culture.">
+
+<img src="https://i.pinimg.com/736x/4a/8c/ad/4a8cad6ca4ca6119badf4b5280dfb8e6.jpg">
+<div class="overlay"><h5>chanderi</h5></div>
+</div>
+
+<!--Majuli-->
+<div class="card" onclick="showModal(this)"
+data-title="Majuli"
+data-img="https://i.pinimg.com/736x/13/bc/bd/13bcbdf85302734d278b1282c1604ac4.jpg"
+data-map="https://maps.google.com/?q=Majuli"
+data-time="October to March
+          Avoid monsoon due to flooding"
+data-special="The world’s largest river island, located on the Brahmaputra River and the cultural capital of Assamese Vaishnavite tradition.
+Famous for its Satras (monasteries), mask-making art, and breathtaking river landscapes"
+data-info="Located in assam.
+A paradise for culture lovers, photographers, and slow travelers seeking raw and peaceful beauty.">
+
+<img src="https://i.pinimg.com/736x/13/bc/bd/13bcbdf85302734d278b1282c1604ac4.jpg">
+<div class="overlay"><h5>Majuli</h5></div>
+</div>
+
+<!--mawlynnong-->
+<div class="card" onclick="showModal(this)"
+data-title="Mawlynnong"
+data-img="https://i.pinimg.com/1200x/6a/30/ef/6a30efae918bba2870d9e0490cf12f76.jpg"
+data-map="https://maps.google.com/?q=+mawlynnong"
+data-time="October-April"
+data-special="Known as Asia’s cleanest village with bamboo skywalks and living root bridges.
+Extremely clean, green and community-driven tourism."
+data-info="Located in Meghalaya.
+For eco-tourism, unique Khasi culture and picture-perfect greenery.">
+
+<img src="https://i.pinimg.com/1200x/6a/30/ef/6a30efae918bba2870d9e0490cf12f76.jpg">
+<div class="overlay"><h5>Mawlynnoong</h5></div>
+</div>
+
+<!--Joychnadi Pahar-->
+<div class="card" onclick="showModal(this)"
+data-title="Joychnadi"
+data-img="https://i.pinimg.com/1200x/fa/09/38/fa09384a324570c10766a00ff1050888.jpg"
+data-map="https://maps.google.com/?q=Joychnadi+Pahar"
+data-time="October to February"
+data-special="A rocky hill famous for trekking, rock climbing & panoramic views.
+Less touristy but very photogenic."
+data-info="Located in the West Bengal.
+          Perfect for adventure + short offbeat weekend trip.">
+
+<img src="https://i.pinimg.com/1200x/fa/09/38/fa09384a324570c10766a00ff1050888.jpg">
+<div class="overlay"><h5>Joychandi Pahar</h5></div>
+</div>
+
+<!--Lepakshi Temple-->
+<div class="card" onclick="showModal(this)"
+data-title="Lepakshi Temple"
+data-img="https://i.pinimg.com/736x/6b/0f/5b/6b0f5bfc66e445237a7b79ff1b06b9ff.jpg"
+data-map="https://maps.google.com/?q=Lepakshi+Temple"
+data-time="Octobar-March"
+data-special="Famous for the hanging pillar, intricate Vijayanagara carvings, and the massive Nandi
+              A masterpiece of ancient architecture with mythological significance."
+data-info="Located in Andhra Pradesh.
+Less crowded than Hampi but equally stunning for history, art, and spirituality.">
+
+<img src="https://i.pinimg.com/736x/6b/0f/5b/6b0f5bfc66e445237a7b79ff1b06b9ff.jpg">
+<div class="overlay"><h5>Lepakshi Temple</h5></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- CUSTOM MODAL -->
+<div class="custom-modal-overlay" id="placeModal">
+    <div class="custom-modal-box">
+
+        <div class="custom-modal-header">
+            <h4 id="modalTitle"></h4>
+            <button type="button" class="custom-modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="custom-modal-body">
+
+            <div class="text-center mb-3">
+                <img id="modalImg"
+                     class="img-fluid rounded shadow"
+                     style="max-width:100%;max-height:400px;">
+            </div>
+
+            <p>
+                <b>📍 Location :</b><br>
+                <a id="modalMap" class="map-btn" target="_blank">
+                    Visit on Maps
+                </a>
+            </p>
+
+            <p>
+                <b>🗓 Best Time to Visit :</b><br>
+                <span id="modalTime"></span>
+            </p>
+
+            <p>
+                <b>⭐ Speciality :</b><br>
+                <span id="modalSpecial"></span>
+            </p>
+
+            <p>
+                <b>ℹ Why To Visit :</b><br>
+                <span id="modalInfo"></span>
+            </p>
+
+        </div>
+
+        <div class="custom-modal-footer">
+            <button class="btn-primary" id="modalCloseBtn2">Close</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- SPACE -->
+<div class="my-5"></div>
+
+<!-- ================= famous attraction SECTION ================= -->
+
+<div class="container py-2">
+
+<h2 class="text-center fw-bold mb-2">Most Famous Attractions in India</h2>
+
+<div class="slider-wrapper">
+
+<button class="slider-btn prev" onclick="slideLeft2()">❮</button>
+<button class="slider-btn next" onclick="slideRight2()">❯</button>
+
+<div class="card-slider" id="slider2">
+
+    <!-- TAJ MAHAL -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/1200x/07/1d/3b/071d3b4a5ebb658209e103bcb56a4fae.jpg">
+
+<div class="overlay"><h5>Taj Mahal</h5></div>
+
+<div class="expand-content">
+
+<h4>Taj Mahal</h4>
+
+<p>📍LOCATION :</p> 
+<a href="https://maps.google.com/?q=Taj+Mahal" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> October to March</p>
+
+<p><b>Speciality:</b><br>
+Symbol of eternal love built by Shah Jahan<br>
+White marble changes colour with Sunlight<br>
+One of the Seven Wonders of the world</p>
+
+<p><b>Information:</b><br>
+  Located in Agra on banks of Yamuna river.<br>
+  UNSESCO World Heritage Site.</p>
+
+</div>
+</div>
+
+<!-- Qutub Minar-->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/21/1b/54/211b540a3cf4882d113ad221d15d3141.jpg">
+
+<div class="overlay"><h5>Qutub Miar</h5></div>
+
+<div class="expand-content">
+
+<h4>Qutub Minar</h4>
+
+<p>Location:</p>
+ <a href="https://maps.google.com/?q=Qutub+Minar" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b>October to March</p>
+
+<p><b>Speciality:</b><br>
+Tallest brick minaret in the world.<br>
+Built by Qutb-ud-din Aibak in 1193.<br>
+Famous for its Indo-Islamic Afghan architecture.</p>
+
+<p><b>Information:</b><br>
+Located in Mehrauli, Delhi<br>
+UNESCO World Hertiage Site.</p>
+
+</div>
+</div>
+
+<!-- Golden Temple -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/e3/14/dc/e314dc526f0558163b93f88221a547d0.jpg">
+
+<div class="overlay"><h5>Golden Temple</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Golden Temple</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Golden+Temple+Amritsar" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> October To March</p>
+
+<p><b>Speciality:</b><br>
+Holiest Shrine Of Sikhism<br>
+Golden Structure surrounded by Amrit Sarvor.</p>
+
+<p><b>Information:</b><br>
+  Located in Amritsar,Punjab<br>
+  Also known as HArmandir Sahib<br>
+  Spiritual and peaceful atmosphere<br>
+  Major pilgrimage and tourist destination</p>
+
+</div>
+</div>
+
+<!-- Charminar -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/b8/d0/6d/b8d06d9cea5a9831857e093f3403de37.jpg">
+
+<div class="overlay"><h5>Charminar</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Charminar</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Charminar" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> October To March</p>
+
+<p><b>⭐ Speciality :</b><br>
+Iconic monument of Hyderabad built in 1591.<br>
+Famous for its Indo-Islamic architecture.<br>
+Surrounded by the vibrant Laad Bazaar.</p>
+
+<p><b>Information :</b><br>
+Located in the heart of Hyderabad.<br>
+Represents the rich history of the Nizam era.</p>
+
+</div>
+</div>
+
+<!-- Mysore Palace -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/ea/14/52/ea1452bed41f8a557d1f05279ccd7eee.jpg">
+
+<div class="overlay"><h5>Mysore Palace</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Mysore Palace</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Mysore+Palace" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> july To March</p>
+
+<p><b>⭐ Speciality :</b><br>
+One of the most beautiful royal residences in India.<br>
+Illuminated with 1 lakh bulbs on Sundays.<br>
+Blend of Hindu, Muslim and Gothic styles.</p>
+
+<p><b>Information :</b><br>
+Located in Mysuru, Karnataka.<br>
+Official residence of the Wadiyar dynasty.</p>
+</div>
+</div>
+
+<!-- Andaman And Nicobar -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/e4/55/0f/e4550f8b74f28686508fd081278a1bf1.jpg">
+
+<div class="overlay"><h5>Andaman and Nicobar</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Andaman and Nicobar</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Andaman+and+Nicobar+Islands" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b>Octobra  to may</p>
+
+<p><b>⭐ Speciality :</b><br>
+Famous for crystal clear beaches and coral reefs.<br>
+Best place for scuba diving and water sports.<br>
+Home to the historic Cellular Jail.</p>
+
+<p><b>Information :</b><br>
+Located in the Bay of Bengal.<br>
+Known for its serene natural beauty.</p>
+</div>
+</div>
+
+<!-- Gateway of India -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/08/c1/78/08c178b85ec8834498f1ba7fdfddabe6.jpg">
+
+<div class="overlay"><h5>Gateway</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Gateway</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Gateway+of+India" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> November to febrauary</p>
+
+<p><b>Speciality :</b></p>
+<p>Overlooks the Arabian Sea.<br>
+Built to welcome King George V and Queen Mary.<br>
+Famous evening tourist attraction.</p>
+
+<p><b>Information :</b><br>
+Located in Mumbai, Maharashtra.<br>
+Symbol of India's colonial history.</p>
+</div>
+</div>
+
+<!-- Dal Lake -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/01/aa/ae/01aaaeb9a45a746721a43878b7cb5550.jpg">
+
+<div class="overlay"><h5>Dal Lake</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Dal Lake</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Dal+Lake" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> May to october</p>
+
+<p><b>⭐ Speciality :</b><br>
+Shikara boat rides.<br>
+Floating markets.<br>
+Scenic mountain backdrop</p>
+
+<p><b>Information :</b><br>
+Called as "Jewel of Srinagar".<br>
+Famous for houseboats.</p>
+</div>
+</div>
+
+<!-- Marine Drive  -->
+<div class="expand-card" onclick="this.classList.toggle('active')">
+
+<img src="https://i.pinimg.com/736x/f9/54/93/f9549352fc0ed4ccb336c3619b1de04b.jpg">
+
+<div class="overlay"><h5>Marine drive</h5></div>
+
+<div class="expand-content">
+
+<h4 class="fw-bold">Marine drive</h4>
+
+<p>📍Location: </p>
+ <a href="https://maps.google.com/?q=Marine+Drive" class="map-btn" target="_blank">Visit on Maps</a>
+
+<p><b>Best Time:</b> October To March</p>
+
+<p><b>⭐ Speciality :</b><br>
+Queen Necklace night view.<br>
+Sea-facing promenade.</p>
+
+<p><b>Information :</b><br>
+Best sunset point in mumbai.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ---------- SLIDER 1 (Offbeat Places) ----------
+  const slider = document.getElementById('slider');
+  let scrollAmount = 0;
+
+  window.slideRight = function () {
+    scrollAmount += 300;
+    slider.style.transform = `translateX(-${scrollAmount}px)`;
+  };
+
+  window.slideLeft = function () {
+    scrollAmount -= 300;
+    if (scrollAmount < 0) scrollAmount = 0;
+    slider.style.transform = `translateX(-${scrollAmount}px)`;
+  };
+
+  // ---------- SLIDER 2 (Famous Attractions) ----------
+  const slider2 = document.getElementById('slider2');
+  let scrollAmount2 = 0;
+
+  window.slideRight2 = function () {
+    scrollAmount2 += 300;
+    slider2.style.transform = `translateX(-${scrollAmount2}px)`;
+  };
+
+  window.slideLeft2 = function () {
+    scrollAmount2 -= 300;
+    if (scrollAmount2 < 0) scrollAmount2 = 0;
+    slider2.style.transform = `translateX(-${scrollAmount2}px)`;
+  };
+
+  // ---------- MODAL (custom, no Bootstrap JS dependency) ----------
+  const modalTitle   = document.getElementById('modalTitle');
+  const modalImg     = document.getElementById('modalImg');
+  const modalMap     = document.getElementById('modalMap');
+  const modalTime    = document.getElementById('modalTime');
+  const modalSpecial = document.getElementById('modalSpecial');
+  const modalInfo    = document.getElementById('modalInfo');
+  const placeModalEl = document.getElementById('placeModal');
+  const modalCloseBtn  = document.getElementById('modalCloseBtn');
+  const modalCloseBtn2 = document.getElementById('modalCloseBtn2');
+
+  function openModal() {
+    placeModalEl.classList.add('show');
+    document.body.style.overflow = 'hidden'; // lock background scroll
+  }
+
+  function closeModal() {
+    placeModalEl.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  window.showModal = function (card) {
+    modalTitle.innerText   = card.dataset.title;
+    modalImg.src           = card.dataset.img;
+    modalMap.href          = card.dataset.map;
+    modalTime.innerText    = card.dataset.time;
+    modalSpecial.innerText = card.dataset.special;
+    modalInfo.innerText    = card.dataset.info;
+    openModal();
+  };
+
+  // Close via X button and footer Close button
+  modalCloseBtn.addEventListener('click', closeModal);
+  modalCloseBtn2.addEventListener('click', closeModal);
+
+  // Close when clicking the dark overlay (but not the modal box itself)
+  placeModalEl.addEventListener('click', function (e) {
+    if (e.target === placeModalEl) closeModal();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && placeModalEl.classList.contains('show')) {
+      closeModal();
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
